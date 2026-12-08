@@ -89,7 +89,7 @@ export interface PortfolioData {
     value: string;
     href: string;
     color: string;
-    path: string;
+    path?: string;
   }[];
 }
 
@@ -99,7 +99,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     username: "Devsharma08",
     title: "Full-Stack Developer | Cloud, DevOps & AI Integration",
     status: "Open to Internships & Full-Time Roles",
-    location: "Uttarakhand, India",
+    location: "Almora, India",
     available: true,
     timezone: "IST (UTC+5:30)",
     responseTime: "< 12 hours",
@@ -108,15 +108,15 @@ export const PORTFOLIO_DATA: PortfolioData = {
       "Cloud & DevOps Engineer",
       "AI & Real-Time Streaming Specialist"
     ],
-    summary: "Full-Stack Developer with hands-on experience in MERN/MEAN and AI pipeline engineering. Specialized in deploying open-source AI models (Ollama, Hugging Face) over cloud infrastructure, designing real-time Server-Sent Events (SSE) token streaming architectures, and maintaining precise API reference documentation. Experienced with microservices, Docker containerization, AWS cloud systems, and databases."
+    summary: "Full-stack developer building cloud-native apps and AI-powered products, from clean APIs to real-time experiences. Experienced with React, Node.js, Docker, and AWS."
   },
   
   education: [
     {
       level: "B.Tech, Computer Science & Engineering",
       school: "BTKIT Dwarahat, Almora, Uttarakhand",
-      desc: "Relevant coursework in Data Structures, Databases, Cloud Systems",
-      score: "7.2 / 10 CGPA"
+      desc: "2023 – 2027",
+      score: "7.7 / 10 CGPA"
     },
     {
       level: "Class XII, Computer Science",
@@ -129,7 +129,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   skills: [
     {
       label: "Languages",
-      color: "#c678dd", // Purple
+      color: "#c678dd",
       skills: [
         { name: "TypeScript / JavaScript", pct: 95 },
         { name: "Python", pct: 85 },
@@ -140,7 +140,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
       label: "Frontend",
-      color: "#61afef", // Blue
+      color: "#61afef",
       skills: [
         { name: "React.js / Next.js", pct: 92 },
         { name: "Tailwind CSS", pct: 95 },
@@ -151,30 +151,34 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
       label: "Backend & APIs",
-      color: "#98c379", // Green
+      color: "#98c379",
       skills: [
         { name: "Node.js / Express.js", pct: 90 },
+        { name: "FastAPI", pct: 85 },
         { name: "REST APIs & GraphQL", pct: 92 },
-        { name: "WebRTC / Socket.IO", pct: 82 },
-        { name: "JWT & RBAC Auth Middleware", pct: 88 }
+        { name: "WebSockets / SSE", pct: 88 },
+        { name: "JWT & RBAC Auth Middleware", pct: 88 },
+        { name: "BullMQ", pct: 78 }
       ]
     },
     {
       label: "Cloud & DevOps",
-      color: "#e5c07b", // Yellow
+      color: "#e5c07b",
       skills: [
         { name: "Vercel / Render / Linux / VPS", pct: 90 },
-        { name: "AWS & Cloud AI Deployment (Ollama, Hugging Face)", pct: 85 },
+        { name: "AWS EC2 & Cloud AI Deployment", pct: 85 },
         { name: "Docker & Docker Compose", pct: 80 },
         { name: "GitHub Actions CI/CD", pct: 75 },
-        { name: "Kubernetes & Terraform", pct: 60 }
       ]
     },
     {
       label: "AI, Streaming & Docs",
-      color: "#e06c75", // Red/Coral
+      color: "#e06c75",
       skills: [
+        { name: "Gemini API", pct: 90 },
         { name: "Ollama & Cloud AI Model Deployment", pct: 90 },
+        { name: "MCP & n8n Automation", pct: 85 },
+        { name: "PaddleOCR & RAG Pipelines", pct: 88 },
         { name: "Server-Sent Events (SSE) Streaming", pct: 92 },
         { name: "nomic-embed & RAG Pipelines", pct: 88 },
         { name: "OpenAPI Documentation & Swagger", pct: 90 }
@@ -182,7 +186,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
       label: "Databases & ORMs",
-      color: "#56b6c2", // Cyan
+      color: "#56b6c2",
       skills: [
         { name: "PostgreSQL / MySQL", pct: 88 },
         { name: "MongoDB & Mongoose", pct: 90 },
@@ -203,59 +207,68 @@ export const PORTFOLIO_DATA: PortfolioData = {
   
   experience: [
     {
+      company: "Evidence-Gated Candidate Assessment (EGCA)",
+      role: "Undergraduate Research Collaborator",
+      duration: "2026 - Present",
+      location: "B.Tech Minor Project",
+      points: [
+        "Built a five-stage resume-screening pipeline with a tamper-evident audit log and signed outputs; governance and normalization run in under 0.02 seconds per document.",
+        "Built visual verification that cross-checks PDF text against rendered pages to catch hidden text and prompt injection, achieving 92–98% OCR-to-text-layer line agreement on a 66-PDF corpus."
+      ]
+    },
+    {
       company: "Eascode",
       role: "Full-Stack Developer Intern",
       duration: "Jan 2026 - Mar 2026",
-      location: "Remote",
+      location: "Internship",
       points: [
-        "Refactored React rendering paths and tuned Node.js API flow; response time on key workflows dropped by 20%.",
-        "Redesigned PDF generation for 100% template accuracy across tested export cases.",
-        "Managed 30+ unit/regression test cases and documented 15+ workflow fixes for sprint review.",
-        "Used clear communication in Agile/Scrum ceremonies to track 15+ handoff notes, edge cases, and expected outputs."
+        "Optimized React and Node.js performance by 20% through API request batching and render-path cleanup.",
+        "Automated PDF generation with validation checks to standardize output and reduce manual QA.",
+        "Wrote 30+ Jest tests for regression coverage and documented 15+ team-adopted process improvements."
       ]
     },
     {
       company: "MobileCoderz",
       role: "MERN / MEAN Stack Intern",
       duration: "Jul 2025 - Aug 2025",
-      location: "Remote",
+      location: "Internship",
       points: [
-        "Delivered 20+ sprint features across React, Angular, Node.js, Express, and MongoDB.",
-        "Implemented 2-layer access control with JWT authentication and RBAC middleware.",
-        "Led reusable UI pattern cleanup that improved delivery speed by 15% across assigned sprint work."
+        "Delivered sprint features across the MERN/MEAN stack with reusable UI components and REST APIs.",
+        "Enforced access control with JWT authentication and RBAC middleware across application flows.",
+        "Increased team execution speed by 15% through reusable components, documentation, and structured handoffs."
       ]
     }
   ],
   
   projects: [
     {
-      name: "VidSync",
-      desc: "Post-stream YouTube video and livestream ingestion, transcript scraping, typing-latency timestamp alignment, and local RAG Q&A.",
-      fullDesc: "VidSync is an advanced backend ingestion and semantic analysis pipeline. It scrapes video subtitles and live chat records using Python subprocesses, falling back dynamically to standard comments. Aligns chat records to transcript segments via typing-latency adjustments (shifting comments by 1.5 seconds per word). Compiles logs into 2-minute timeline blocks, assigns semantic embeddings locally with nomic-embed-text via Ollama, and powers context-guided RAG queries streaming response tokens from gemma3:1b over Server-Sent Events (SSE). Documentation and API endpoints conform to complete OpenAPI standards.",
+      name: "VidSync AI",
+      desc: "YouTube stream analytics and RAG Q&A engine that syncs transcripts with live chat and streams answers with deep links.",
+      fullDesc: "Built a RAG pipeline that syncs YouTube transcripts with live chat and streams answers with deep links. Moved embedding generation to the Gemini API to reduce low-RAM crashes while keeping Ollama lightweight, and improved ingestion reliability with fallback strategies for YouTube cloud-IP authentication restrictions.",
       color: "#e5c07b",
       status: "live",
       stack: [
-        { label: "backend & pipelines", items: ["Node.js", "Express.js", "TypeScript", "Python Subprocesses"] },
-        { label: "ai & database", items: ["Ollama", "gemma3:1b (LLM)", "nomic-embed-text (Embeddings)", "Cosine Similarity Vector Search", "SSE Streaming"] },
-        { label: "docs & deployment", items: ["OpenAPI / Swagger Reference", "VPS Cloud AI Model Deployment"] }
+        { label: "frontend & backend", items: ["Next.js", "React", "TypeScript", "Node.js", "Express.js"] },
+        { label: "ai & data", items: ["Gemini API", "Ollama", "RAG", "Redis", "YouTube Data API"] },
+        { label: "streaming & deployment", items: ["Server-Sent Events (SSE)", "Docker"] }
       ],
-      github: "https://github.com/Devsharma08/yt-video",
-      demo: "https://vidsync.docs.devsharma.dev/reference#description/introduction",
+      github: "https://github.com/Devsharma08/VidSync_Backend",
+      demo: "https://vidsync.devsharma.dev",
       featured: true,
       highlightTag: "TOP AI SYSTEM"
     },
     {
       name: "BraceRCE",
-      desc: "Remote Code Execution IDE & Telemetry Engine with sandboxed Docker executors and live feedback logs.",
-      fullDesc: "BraceRCE is a secure, 3-tier remote code execution workspace. It couples a Monaco editor frontend with decoupled Node.js API executors run inside isolated Docker containers. Incorporates strict security controls including rate limiting, stripped capabilities, read-only mounts, and VM masking to eliminate runtime risks. Features live telemetry stream logs, durable run history, and pre-packaged test boilerplates.",
+      desc: "Remote code execution IDE and competitive coding platform with isolated sandboxes and real-time 1v1 coding rooms.",
+      fullDesc: "Built an asynchronous code-execution backend on AWS EC2 with BullMQ and Redis, running JavaScript, Python, Java, C, and C++ in isolated Docker sandboxes. Hardened execution with dropped Linux capabilities, read-only filesystems, and resource limits; verified behavior with 214 automated test cases. Added WebSocket 1v1 coding rooms with live progress sync, matchmaking, Elo scoring, and battle replay.",
       color: "#61afef",
       status: "live",
       stack: [
-        { label: "frontend", items: ["React.js", "Monaco Editor", "Tailwind CSS"] },
-        { label: "backend", items: ["Node.js", "Docker Sandbox", "PostgreSQL", "Prisma ORM"] },
-        { label: "cloud & devops", items: ["AWS", "GitHub Actions CI/CD", "Docker Compose"] }
+        { label: "frontend", items: ["React", "TypeScript", "Monaco Editor"] },
+        { label: "backend & queues", items: ["Node.js", "GraphQL", "BullMQ", "Redis"] },
+        { label: "infrastructure", items: ["Docker", "AWS EC2", "PostgreSQL", "Prisma"] }
       ],
-      github: "https://github.com/Devsharma08/BraceRCE",
+      github: "https://github.com/Devsharma08/BRACE_RCE",
       demo: "https://bracerce.devsharma.dev",
       featured: true,
       highlightTag: "FEATURED"
@@ -463,9 +476,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
   ],
   
   achievements: [
-    "LeetCode: Solved 190+ data structures and algorithms problems across arrays, strings, trees, graphs, and DP.",
-    "National Hackathon Finalist: Led team DeepShiva to the national finals; trained a tourism recommendation model and presented to the Governor.",
-    "President, Computer Coding Club (BTKIT): Demonstrated leadership by organizing 8 workshops and 4 coding contests for 120+ students."
+    "Competitive programming: 250+ LeetCode problems solved, top 4% of accounts (96th percentile).",
+    "Hackathons and events: Led team DeepShiva to the national hackathon finals, presenting a tourism recommendation model to the Governor; led teams in multiple hackathons and organized college events."
   ],
   
   socials: [
@@ -488,7 +500,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       value: "github.com/Devsharma08",
       href: "https://github.com/Devsharma08",
       color: "#61afef",
-      path: "M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+      path: "M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.003-.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
     },
     {
       label: "Email",
@@ -496,6 +508,19 @@ export const PORTFOLIO_DATA: PortfolioData = {
       href: "mailto:devsharma08072004@gmail.com",
       color: "#98c379",
       path: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+    },
+    {
+      label: "LeetCode",
+      value: "leetcode.com/u/Dev_sharma87",
+      href: "https://leetcode.com/u/Dev_sharma87/",
+      color: "#ffa116"
+    },
+    {
+      label: "Resume",
+      value: "resume.pdf",
+      href: "/resume.pdf",
+      color: "#7c3aed",
+      path: "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"
     }
   ]
 };

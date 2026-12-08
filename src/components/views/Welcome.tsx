@@ -1,124 +1,104 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../../data';
+import { Layers, Monitor, Terminal, Globe } from 'lucide-react';
 
-interface LineProps {
-  num: number;
-  children: React.ReactNode;
-}
-
-function CodeLine({ num, children }: LineProps) {
-  return (
-    <div className="code-line">
-      <span className="code-num">{num}</span>
-      <span className="code-text">{children}</span>
+const feature = (icon: React.ReactNode, title: string, desc: string) => (
+  <div className="card" style={{ padding: '22px 24px', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+    <div
+      style={{
+        width: 40,
+        height: 40,
+        borderRadius: 10,
+        background: 'var(--color-accent-glow)',
+        color: 'var(--color-accent)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+      }}
+    >
+      {icon}
     </div>
-  );
-}
+    <div>
+      <div style={{ fontWeight: 700, color: 'var(--color-text)', fontSize: 15, marginBottom: 4 }}>{title}</div>
+      <div style={{ color: 'var(--color-text-soft)', fontSize: 13.5, lineHeight: 1.5 }}>{desc}</div>
+    </div>
+  </div>
+);
 
 export default function Welcome() {
-  const name = PORTFOLIO_DATA.profile.name;
+  const { name, title, location, available, timezone, responseTime, summary } = PORTFOLIO_DATA.profile;
+
   return (
-    <div style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-      <div style={{ marginBottom: '28px' }}>
-        <h1
-          className="plain"
-          style={{
-            fontSize: 'clamp(32px, 6vw, 56px)',
-            fontWeight: 900,
-            lineHeight: 1,
-            marginBottom: '12px',
-            letterSpacing: '-0.04em'
-          }}
-        >
-          {name.toUpperCase()}<span style={{ color: 'var(--keyword)' }}>.DEV</span>
-        </h1>
-        <p style={{ color: 'var(--comment)', fontSize: '14px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-          Initializing Retro Portfolio...
-        </p>
-      </div>
-
-      <div style={{ marginBottom: '32px' }}>
-        <CodeLine num={1}><span className="comment">/**</span></CodeLine>
-        <CodeLine num={2}><span className="comment"> * Welcome to {name}'s VS Code Retro Portfolio!</span></CodeLine>
-        <CodeLine num={3}><span className="comment"> * Clicking standard editor controls will change directories dynamically.</span></CodeLine>
-        <CodeLine num={4}><span className="comment"> */</span></CodeLine>
-        <CodeLine num={5}>
-          <span className="kw">import</span> <span className="plain">{"{ about_me }"}</span> <span className="kw">from</span> <span className="str">"./portfolio/about_me.jsx"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={6}>
-          <span className="kw">import</span> <span className="plain">{"{ skills }"}</span> <span className="kw">from</span> <span className="str">"./portfolio/skills.tsx"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={7}>
-          <span className="kw">import</span> <span className="plain">{"{ projects }"}</span> <span className="kw">from</span> <span className="str">"./portfolio/projects.js"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={8}>
-          <span className="kw">import</span> <span className="plain">{"{ ui_samples }"}</span> <span className="kw">from</span> <span className="str">"./portfolio/ui_samples.js"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={9}>
-          <span className="kw">import</span> <span className="plain">{"{ contact }"}</span> <span className="kw">from</span> <span className="str">"./portfolio/contact.json"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={10}>
-          <span className="kw">import</span> <span className="plain">{"{ resume }"}</span> <span className="kw">from</span> <span className="str">"./resume.pdf"</span><span className="plain">;</span>
-        </CodeLine>
-        <CodeLine num={11}><span className="plain"></span></CodeLine>
-        <CodeLine num={12}>
-          <span className="kw">const</span> <span className="fn">InitPortfolio</span> <span className="plain">{"= () => {"}</span>
-        </CodeLine>
-        <CodeLine num={13}>
-          <span className="kw">  return</span> <span className="plain">{"("}</span>
-        </CodeLine>
-        <CodeLine num={14}>
-          <span className="plain">    &lt;</span><span class="tag">VSCodeWorkspace</span><span className="plain">&gt;</span>
-        </CodeLine>
-        <CodeLine num={15}>
-          <span className="plain">      &lt;</span><span class="tag">Preloader</span> <span class="attr" style={{ color: 'var(--type)' }}>anim</span><span class="plain">=</span><span class="str">"walkingRobot"</span> <span class="attr" style={{ color: 'var(--type)' }}>delay</span><span class="plain">=</span><span class="num">{"{2800}"}</span> <span class="plain">/&gt;</span>
-        </CodeLine>
-        <CodeLine num={16}>
-          <span className="plain">      &lt;</span><span class="tag">DynamicExplorer</span> <span class="attr" style={{ color: 'var(--type)' }}>openFolders</span><span class="plain">=</span><span class="num">{"{true}"}</span> <span class="plain">/&gt;</span>
-        </CodeLine>
-        <CodeLine num={17}>
-          <span className="plain">      &lt;</span><span class="tag">InteractiveStatusbar</span> <span class="attr" style={{ color: 'var(--type)' }}>lang</span><span class="plain">=</span><span class="str">"React TS"</span> <span class="plain">/&gt;</span>
-        </CodeLine>
-        <CodeLine num={18}>
-          <span className="plain">    &lt;/</span><span class="tag">VSCodeWorkspace</span><span className="plain">&gt;</span>
-        </CodeLine>
-        <CodeLine num={19}>
-          <span className="plain">  );</span>
-        </CodeLine>
-        <CodeLine num={20}>
-          <span className="plain">{"};"}</span>
-        </CodeLine>
-        <CodeLine num={21}><span className="plain"></span></CodeLine>
-        <CodeLine num={22}>
-          <span className="kw">export default</span> <span className="fn">InitPortfolio</span><span className="plain">;</span>
-        </CodeLine>
-      </div>
-
-      <div
-        style={{
-          marginTop: '20px',
-          border: '1px dashed var(--comment)',
-          borderRadius: '12px',
-          padding: '30px 24px',
-          textAlign: 'center',
-          background: 'linear-gradient(145deg, var(--bg), #000)'
-        }}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 40, maxWidth: 980 }}>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
       >
-        <div
-          style={{
-            fontFamily: "'Press Start 2P', monospace",
-            fontSize: 'clamp(10px,1.5vw,14px)',
-            color: 'var(--string)',
-            marginBottom: '16px',
-            textShadow: '0 0 10px rgba(152,195,121,0.4)'
-          }}
-        >
-          &gt; EXPLORING_MODE_ACTIVE_
-        </div>
-        <p style={{ color: 'var(--plain)', fontSize: '14px', lineHeight: 1.6, maxWidth: '550px', margin: '0 auto' }}>
-          Browse files in the explorer sidebar to discover about me, skills, academic writing, projects, and contact channels.
+        <h1 style={{ fontSize: 'clamp(40px, 7vw, 64px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.05em', color: 'var(--color-text)', margin: 0 }}>
+          {name}<span style={{ color: 'var(--color-accent)' }}>.DEV</span>
+        </h1>
+        <div style={{ fontSize: 'clamp(17px, 2vw, 22px)', color: 'var(--color-accent)', fontWeight: 700 }}>{title}</div>
+         <p style={{ color: 'var(--color-text-soft)', fontSize: 16, lineHeight: 1.7, maxWidth: 700, margin: '8px 0 0 0' }}>
+          {summary}
         </p>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
+        className="card-grid"
+      >
+        {feature(
+          <Monitor size={20} />,
+          'Full-Stack Development',
+          'MERN/MEAN applications, React 19, Next.js, TypeScript, and Tailwind CSS.'
+        )}
+        {feature(
+          <Layers size={20} />,
+          'Cloud & DevOps',
+          'AWS, Docker, Kubernetes, Terraform, GitHub Actions CI/CD, and Linux VPS.'
+        )}
+        {feature(
+          <Terminal size={20} />,
+          'AI & Streaming',
+          'Ollama, Hugging Face, RAG pipelines, SSE token streaming, and real-time architectures.'
+        )}
+        {feature(
+          <Globe size={20} />,
+          'Open to Work',
+          'Available for internships and full-time roles &nbsp;·&nbsp; Response time under 12 hours.'
+        )}
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.2 }}
+        className="card"
+        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14, padding: '26px 28px' }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)' }}>Location</div>
+          <div style={{ color: 'var(--color-text)', fontWeight: 600 }}>{location}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)' }}>Timezone</div>
+          <div style={{ color: 'var(--color-text)', fontWeight: 600 }}>{timezone}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)' }}>Availability</div>
+          <div style={{ color: available ? 'var(--color-success)' : 'var(--color-danger)', fontWeight: 600 }}>{available ? 'Open to work' : 'Unavailable'}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)' }}>Response Time</div>
+          <div style={{ color: 'var(--color-text)', fontWeight: 600 }}>{responseTime}</div>
+        </div>
+      </motion.div>
     </div>
   );
 }

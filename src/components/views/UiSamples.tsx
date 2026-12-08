@@ -1,159 +1,108 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA, UiSample } from '../../data';
+import { ArrowRight, Layers } from 'lucide-react';
 
 interface UiSamplesProps {
   onOpenFile: (key: string) => void;
 }
 
+const statusColor: Record<string, string> = {
+  live: 'var(--color-success)',
+  beta: 'var(--color-warning)',
+  wip: 'var(--color-muted)',
+};
+
 export default function UiSamples({ onOpenFile }: UiSamplesProps) {
   const { uiSamples } = PORTFOLIO_DATA;
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
-  const handleCardClick = (sample: UiSample) => {
-    let key = '';
-    if (sample.name.includes("OH Studio")) {
-      key = 'ui_oh_studio';
-    } else if (sample.name.includes("Basic Agency")) {
-      key = 'ui_basic_agency';
-    } else if (sample.name.includes("Backstage Talks")) {
-      key = 'ui_backstage_talks';
-    } else if (sample.name.includes("Brainwave")) {
-      key = 'ui_brainwave';
-    } else if (sample.name.includes("Apple")) {
-      key = 'ui_apple_iphone15';
-    }
-
-    if (key) {
-      onOpenFile(key);
-    }
-  };
+  const featured = uiSamples.filter((s) => s.featured);
+  const rest = uiSamples.filter((s) => !s.featured);
 
   return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 30, maxWidth: 900 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+        <Layers size={20} style={{ color: 'var(--color-accent)' }} />
+        <h1 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--color-text)', margin: 0 }}>
+          Frontend UI Samples
+        </h1>
+      </div>
+      <p style={{ color: 'var(--color-text-soft)', fontSize: 15.5, lineHeight: 1.7, maxWidth: 720, margin: 0 }}>
+        Carefully crafted frontend recreations and original UI builds focused on interaction, motion, and polish.
+      </p>
+
+      {featured.length > 0 && (
+        <>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)', marginBottom: 14 }}>Featured</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+            {featured.map((sample) => (
+              <SampleCard key={sample.name} sample={sample} onClick={() => onOpenFile(getUiKey(sample.name))} />
+            ))}
+          </div>
+        </>
+      )}
+
+      {rest.length > 0 && (
+        <>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-muted)', marginBottom: 14, marginTop: 8 }}>All UI Samples</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+            {rest.map((sample) => (
+              <SampleCard key={sample.name} sample={sample} onClick={() => onOpenFile(getUiKey(sample.name))} />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function getUiKey(name: string) {
+  const map: Record<string, string> = {
+    'OH Studio': 'ui_oh_studio',
+    'Basic Agency': 'ui_basic_agency',
+    'Backstage Talks': 'ui_backstage_talks',
+    'Brainwave AI': 'ui_brainwave',
+    'iPhone 15 Pro': 'ui_apple_iphone15',
+  };
+  return map[name];
+}
+
+function SampleCard({ sample, onClick }: { sample: UiSample; onClick: () => void }) {
+  return (
     <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '850px' }}
+      whileHover={{ y: -6 }}
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onClick()}
+      className="card"
+      style={{ padding: '22px 24px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 14, position: 'relative', overflow: 'hidden' }}
     >
-      <motion.h1
-        variants={cardVariants}
-        style={{
-          fontSize: 'clamp(32px, 6vw, 56px)',
-          fontWeight: 900,
-          margin: 0,
-          letterSpacing: '-0.03em',
-          color: 'var(--keyword)'
-        }}
-      >
-        Frontend UI Samples
-      </motion.h1>
-
-      <motion.div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '20px'
-        }}
-      >
-        {uiSamples.map((sample, idx) => (
-          <motion.div
-            key={idx}
-            variants={cardVariants}
-            whileHover={{ x: 4 }}
-            onClick={() => handleCardClick(sample)}
-            style={{
-              background: 'var(--bg-tab)',
-              borderRadius: '10px',
-              border: sample.featured ? `1px solid ${sample.color}66` : '1px solid var(--border)',
-              borderLeft: `3px solid ${sample.color}`,
-              padding: '18px 20px',
-              cursor: 'pointer',
-              boxShadow: sample.featured ? `0 0 18px ${sample.color}1c` : '0 0 10px rgba(0,0,0,0.3)',
-              position: 'relative'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '18px', fontWeight: 700, color: sample.color }}>{sample.name}</span>
-                {sample.featured && (
-                  <span
-                    style={{
-                      fontSize: '9px',
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      background: `${sample.color}1c`,
-                      border: `1px solid ${sample.color}77`,
-                      color: sample.color,
-                      fontWeight: 700,
-                      letterSpacing: '0.05em',
-                      textShadow: `0 0 8px ${sample.color}88`
-                    }}
-                  >
-                    ★ {sample.highlightTag || 'TOP'}
-                  </span>
-                )}
-              </div>
-              <span
-                style={{
-                  fontSize: '9px',
-                  padding: '2px 6px',
-                  borderRadius: '4px',
-                  border: `1px solid ${sample.color}`,
-                  color: sample.color,
-                  fontFamily: 'monospace',
-                  textTransform: 'uppercase',
-                  fontWeight: 600
-                }}
-              >
-                {sample.status}
-              </span>
-            </div>
-            
-            <p style={{ color: 'var(--plain)', fontSize: '14px', lineHeight: 1.6, marginBottom: '14px' }}>
-              {sample.desc}
-            </p>
-
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px' }}>
-              {sample.stack.flatMap((s) => s.items).map((item, itemIdx) => (
-                <span
-                  key={itemIdx}
-                  style={{
-                    fontSize: '11px',
-                    padding: '2px 8px',
-                    borderRadius: '4px',
-                    background: 'var(--bg-sidebar)',
-                    color: 'var(--special)',
-                    border: '1px solid var(--border)'
-                  }}
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <div style={{ fontSize: '11px', color: 'var(--comment)', fontStyle: 'italic' }}>
-              Click file to view technical specs & engineering breakdown →
-            </div>
-          </motion.div>
+      <div style={{ position: 'absolute', top: 0, right: 0, width: 120, height: 120, borderRadius: '0 0 0 60%', background: `${sample.color}12`, pointerEvents: 'none' }} />
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ fontSize: 18, fontWeight: 800, color: sample.color }}>{sample.name}</span>
+          {sample.featured && (
+            <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '2px 8px', borderRadius: 6, background: `${sample.color}10`, color: sample.color, border: `1px solid ${sample.color}33` }}>
+              Featured
+            </span>
+          )}
+        </div>
+        <span style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '3px 8px', borderRadius: 6, background: `${statusColor[sample.status]}10`, color: statusColor[sample.status], border: `1px solid ${statusColor[sample.status]}33` }}>
+          {sample.status}
+        </span>
+      </div>
+      <p style={{ color: 'var(--color-text-soft)', fontSize: 14, lineHeight: 1.65, margin: 0 }}>{sample.desc}</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
+        {sample.stack.flatMap((s) => s.items).slice(0, 6).map((item) => (
+          <span key={item} style={{ fontSize: 11.5, fontWeight: 600, padding: '3px 10px', borderRadius: 6, background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)', color: 'var(--color-text-soft)' }}>{item}</span>
         ))}
-      </motion.div>
+        {sample.stack.flatMap((s) => s.items).length > 6 && (
+          <span style={{ fontSize: 11.5, fontWeight: 600, padding: '3px 10px', borderRadius: 6, background: 'var(--color-surface-elevated)', border: '1px solid var(--color-border)', color: 'var(--color-muted)' }}>…</span>
+        )}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
+        <span style={{ fontSize: 12, color: 'var(--color-text-soft)', fontWeight: 600 }}>View engineering breakdown →</span>
+        <ArrowRight size={14} style={{ color: 'var(--color-accent)' }} />
+      </div>
     </motion.div>
   );
 }
