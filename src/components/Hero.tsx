@@ -44,7 +44,18 @@ export default function Hero() {
               {status}
             </div>
           </div>
-          <h1 className="hero-title">{name}</h1>
+          <h1 className="hero-title" aria-label={name}>
+            {Array.from(name).map((letter, index) => (
+              <span
+                className="hero-title-letter"
+                key={`${letter}-${index}`}
+                style={{ animationDelay: `${index * 45}ms` }}
+                aria-hidden="true"
+              >
+                {letter === ' ' ? '\u00a0' : letter}
+              </span>
+            ))}
+          </h1>
           <div className="hero-role">{title}</div>
           <p className="hero-summary">
             {summary}

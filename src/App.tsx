@@ -64,6 +64,32 @@ export default function App() {
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+    const sectionHeadings = Array.from(document.querySelectorAll<HTMLElement>('.section-head'));
+
+    const updateSectionHeadings = () => {
+      sectionHeadings.forEach((heading) => {
+        const bounds = heading.getBoundingClientRect();
+        const progress = Math.max(
+          0,
+          Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height))
+        );
+        let offset = 0;
+        let opacity = 1;
+
+        if (progress < 0.16) {
+          const entryProgress = progress / 0.16;
+          offset = -110 * (1 - entryProgress);
+          opacity = entryProgress;
+        } else if (progress > 0.78) {
+          const exitProgress = (progress - 0.78) / 0.22;
+          offset = 110 * exitProgress;
+          opacity = 1 - exitProgress;
+        }
+
+        heading.style.setProperty('--section-heading-x', `${offset}%`);
+        heading.style.setProperty('--section-heading-opacity', `${opacity}`);
+      });
+    };
 
     const updateActiveSection = () => {
       const marker = window.innerHeight * 0.36;
@@ -72,13 +98,27 @@ export default function App() {
         if (section.getBoundingClientRect().top <= marker) active = section.id;
       });
       setActiveSection(active);
+      updateSectionHeadings();
     };
+
+    let scrollFrame = 0;
+    const handleScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateActiveSection();
+      });
+    };
+
     updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
 
     return () => {
       revealObserver.disconnect();
-      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
     };
   }, []);
 

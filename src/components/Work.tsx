@@ -67,7 +67,7 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
     <article className="project-scene">
       <div
         id={`project-${projectNumber}`}
-        className="project-stage reveal"
+        className="project-stage"
         style={stageStyle}
       >
         <div className="project-image" aria-hidden="true">
