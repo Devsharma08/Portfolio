@@ -140,6 +140,18 @@ a:focus-visible {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  transition: transform 220ms ease, opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.navbar.navbar-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.navbar:not(.navbar-hidden) {
+  transition-delay: 0s, 0s, 0s;
 }
 
 .navbar-inner {
@@ -1159,16 +1171,25 @@ section .container,
   gap: 0;
 }
 
+.project-scene {
+  height: 180vh;
+  height: 180svh;
+}
+
 .project-stage {
-  position: relative;
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: grid;
-  min-height: calc(100vh - 84px);
-  min-height: calc(100svh - 84px);
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   grid-template-rows: 1fr auto;
   overflow: hidden;
   isolation: isolate;
-  scroll-margin-top: 0;
+  scroll-margin-top: -84px;
   border-top: 1px solid rgb(245 240 226 / 15%);
   border-bottom: 1px solid rgb(245 240 226 / 16%);
   background: #080b10;
@@ -1518,15 +1539,24 @@ section .container,
 
 .project-tech {
   display: inline-flex;
-  min-height: 30px;
+  min-height: 34px;
   align-items: center;
-  padding: 0 10px;
-  border: 1px solid rgb(245 240 226 / 25%);
-  background: rgb(5 8 12 / 65%);
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--project-color) 50%, transparent);
+  background: transparent;
   color: rgb(255 252 243 / 90%);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 650;
+  letter-spacing: 0.025em;
   line-height: 1.35;
+  white-space: nowrap;
+}
+
+.project-tech svg {
+  flex: 0 0 auto;
+  color: var(--project-color);
 }
 
 .project-counter {
@@ -1631,8 +1661,8 @@ section .container,
   }
 
   .project-stage {
-    height: calc(100vh - 84px);
-    height: calc(100svh - 84px);
+    height: 100vh;
+    height: 100svh;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -1697,9 +1727,10 @@ section .container,
   }
 
   .project-tech {
-    min-height: 28px;
-    padding: 0 8px;
-    font-size: 9px;
+    min-height: 30px;
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 11.5px;
   }
 
   .project-counter {
@@ -1779,10 +1810,11 @@ section .container,
   padding: 0 15px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: transparent;
   color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 580;
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: 0.015em;
   white-space: nowrap;
   transition: color var(--transition), border-color var(--transition), background var(--transition);
 }

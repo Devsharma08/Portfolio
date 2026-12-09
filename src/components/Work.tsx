@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
+import { getTechnologyIcon } from '../utils/technologyIcons';
 
 type WorkItem = {
   name: string;
@@ -57,6 +58,7 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
   const projectNumber = String(index + 1).padStart(2, '0');
   const stageStyle = {
     '--project-color': project.color,
+    zIndex: index + 1,
   } as CSSProperties;
   const nextProject = index < total - 1
     ? `#project-${String(index + 2).padStart(2, '0')}`
@@ -64,91 +66,97 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
 
   return (
     <motion.article
-      id={`project-${projectNumber}`}
-      className="project-stage"
-      style={stageStyle}
+      className="project-scene"
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <div className="project-image" aria-hidden="true">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            className="project-image-source"
-          />
-        ) : (
-          <div className="project-image-fallback">
-            <span className="project-image-orbit" />
-            <span className="project-image-mark">
-              {project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3).toUpperCase()}
-            </span>
-            <span className="project-image-caption">PROJECT VISUAL // FIELD RECORD</span>
-          </div>
-        )}
-      </div>
-
-      <div className="project-frame" aria-hidden="true" />
-      <header className="project-heading">
-        <span className="project-kicker"><Sparkles size={12} aria-hidden="true" /> QUEST {projectNumber}</span>
-        <h3>{project.name}</h3>
-        <span className="project-date">{project.date ?? 'DATE UNLISTED'}</span>
-      </header>
-
-      <div className="project-status">
-        <span className={`project-status-dot ${project.status}`} />
-        <span>{project.status}</span>
-        {project.featured && <span className="project-featured">{project.highlightTag ?? 'FEATURED'}</span>}
-      </div>
-
-      <div className="project-description">
-        <div className="project-description-label">
-          <Radio size={13} aria-hidden="true" />
-          <span>MISSION BRIEF</span>
-          <span className="project-description-rule" />
-        </div>
-        <p>{project.fullDesc}</p>
-        <div className="project-links">
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
-            <Github size={15} aria-hidden="true" />
-            Source code
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
-              <ExternalLink size={14} aria-hidden="true" />
-              Play demo
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
+      <div id={`project-${projectNumber}`} className="project-stage" style={stageStyle}>
+        <div className="project-image" aria-hidden="true">
+          {project.image ? (
+            <img
+              src={project.image}
+              alt=""
+              loading="lazy"
+              className="project-image-source"
+            />
+          ) : (
+            <div className="project-image-fallback">
+              <span className="project-image-orbit" />
+              <span className="project-image-mark">
+                {project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3).toUpperCase()}
+              </span>
+              <span className="project-image-caption">PROJECT VISUAL // FIELD RECORD</span>
+            </div>
           )}
         </div>
-        <div className="project-navigation-links">
-          <a href={nextProject}>
-            {index < total - 1 ? 'Next project' : 'Continue to Stack'}
-            <ArrowDown size={14} aria-hidden="true" />
-          </a>
-          {index < total - 1 && <a href="#stack">Skip to Stack</a>}
+
+        <div className="project-frame" aria-hidden="true" />
+        <header className="project-heading">
+          <span className="project-kicker"><Sparkles size={12} aria-hidden="true" /> QUEST {projectNumber}</span>
+          <h3>{project.name}</h3>
+          <span className="project-date">{project.date ?? 'DATE UNLISTED'}</span>
+        </header>
+
+        <div className="project-status">
+          <span className={`project-status-dot ${project.status}`} />
+          <span>{project.status}</span>
+          {project.featured && <span className="project-featured">{project.highlightTag ?? 'FEATURED'}</span>}
         </div>
+
+        <div className="project-description">
+          <div className="project-description-label">
+            <Radio size={13} aria-hidden="true" />
+            <span>MISSION BRIEF</span>
+            <span className="project-description-rule" />
+          </div>
+          <p>{project.fullDesc}</p>
+          <div className="project-links">
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
+              <Github size={15} aria-hidden="true" />
+              Source code
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
+                <ExternalLink size={14} aria-hidden="true" />
+                Play demo
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          <div className="project-navigation-links">
+            <a href={nextProject}>
+              {index < total - 1 ? 'Next project' : 'Continue to Stack'}
+              <ArrowDown size={14} aria-hidden="true" />
+            </a>
+            {index < total - 1 && <a href="#stack">Skip to Stack</a>}
+          </div>
+        </div>
+
+        <footer className="project-loadout">
+          <div className="project-loadout-heading">
+            <span>LOADOUT / TECH</span>
+            <span>{technologies.length} ITEMS</span>
+          </div>
+          <div className="project-technologies">
+            {technologies.map((technology) => {
+              const Icon = getTechnologyIcon(technology);
+              return (
+                <span className="project-tech" key={technology}>
+                  <Icon size={15} aria-hidden="true" />
+                  {technology}
+                </span>
+              );
+            })}
+          </div>
+        </footer>
+
+        <span className="project-counter" aria-label={`Project ${index + 1} of ${total}`}>
+          {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
+        </span>
       </div>
-
-      <footer className="project-loadout">
-        <div className="project-loadout-heading">
-          <span>LOADOUT / TECH</span>
-          <span>{technologies.length} ITEMS</span>
-        </div>
-        <div className="project-technologies">
-          {technologies.map((technology) => (
-            <span className="project-tech" key={technology}>{technology}</span>
-          ))}
-        </div>
-      </footer>
-
-      <span className="project-counter" aria-label={`Project ${index + 1} of ${total}`}>
-        {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
-      </span>
     </motion.article>
   );
 }
