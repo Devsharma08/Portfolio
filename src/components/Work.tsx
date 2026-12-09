@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
 import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
+import SectionTitle from './SectionTitle';
 
 type WorkItem = {
   name: string;
@@ -27,26 +28,29 @@ export default function Work() {
   ];
 
   return (
-    <section id="work" className="work-section">
-      <div className="container">
-        <div className="section-head work-section-head">
-          <div className="kicker"><span className="num">02</span><span> · </span>Work</div>
-          <h2>Build log</h2>
-          <p>Scroll through the work, or jump straight to the next section.</p>
-          <a className="project-skip-link" href="#stack">
-            Skip to Stack <ArrowDown size={14} aria-hidden="true" />
-          </a>
+    <section id="work" className="viewport-section work-section" aria-labelledby="section-title-work">
+      <SectionTitle
+        id="work"
+        number="02"
+        label="Work"
+        title="Build log"
+        description="Scroll through the work, or jump straight to the next section."
+      >
+        <a className="project-skip-link section-title-skip-link" href="#stack">
+          Skip to Stack <ArrowDown size={14} aria-hidden="true" />
+        </a>
+      </SectionTitle>
+      <div className="section-screen section-body-screen work-body-screen">
+        <div className="project-log">
+          {items.map((project, index) => (
+            <WorkCard
+              key={project.name}
+              project={project}
+              index={index}
+              total={items.length}
+            />
+          ))}
         </div>
-      </div>
-      <div className="project-log">
-        {items.map((project, index) => (
-          <WorkCard
-            key={project.name}
-            project={project}
-            index={index}
-            total={items.length}
-          />
-        ))}
       </div>
     </section>
   );

@@ -1007,6 +1007,10 @@ section {
   padding: 92px 0;
 }
 
+section.viewport-section {
+  padding: 0;
+}
+
 section .container,
 .container {
   width: 100%;
@@ -1171,32 +1175,34 @@ section .container,
 }
 
 .work-section {
-  padding: 76px 0 0;
+  padding: 0;
 }
 
-.work-section > .container {
-  width: 100%;
-  padding: 0 var(--page-gutter);
+.section-screen {
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
-.work-section-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 0;
-  align-items: end;
-  margin-bottom: 30px;
+.section-title-screen {
+  display: flex;
+  align-items: center;
 }
 
-.work-section-head .kicker,
-.work-section-head h2,
-.work-section-head p {
-  grid-column: 1;
+.section-body-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(72px, 9vh, 116px);
 }
 
-.work-section-head .project-skip-link {
-  grid-column: 1;
-  justify-self: start;
-  margin-top: 8px;
+.work-body-screen {
+  display: block;
+  padding-block: 0;
+}
+
+.section-title-screen .project-skip-link {
+  margin-top: 16px;
+  color: var(--text-soft);
 }
 
 .project-skip-link,
@@ -1709,26 +1715,6 @@ section .container,
 
   .hero-summary {
     font-size: 16px;
-  }
-
-  .work-section {
-    padding-top: 56px;
-  }
-
-  .work-section > .container {
-    padding-right: var(--page-gutter);
-    padding-left: var(--page-gutter);
-  }
-
-  .work-section-head {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 13px;
-    margin-bottom: 22px;
-  }
-
-  .work-section-head .project-skip-link {
-    grid-column: 1;
-    grid-row: auto;
   }
 
   .project-stage {
