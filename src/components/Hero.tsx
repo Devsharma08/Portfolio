@@ -32,17 +32,15 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="hero reveal reveal-delay-1"
+      className="hero"
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
     >
       <div className="container">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 760 }}>
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: 4 }}>
-            <div className="availability">
-              <span className="availability-dot" aria-hidden="true" />
-              {status}
-            </div>
+        <div className="hero-copy">
+          <div className="availability">
+            <span className="availability-dot" aria-hidden="true" />
+            {status}
           </div>
           <h1 className="hero-title" aria-label={name}>
             {Array.from(name).map((letter, index) => (

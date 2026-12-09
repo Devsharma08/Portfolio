@@ -52,19 +52,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
-
     const updateActiveSection = () => {
       const marker = window.innerHeight * 0.36;
       let active = 'home';
@@ -88,7 +75,6 @@ export default function App() {
     window.addEventListener('resize', handleScroll);
 
     return () => {
-      revealObserver.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
@@ -97,12 +83,6 @@ export default function App() {
 
   return (
     <div className="app-root">
-      <div className="bg-mesh">
-        <div className="bg-blob" />
-        <div className="bg-blob" />
-        <div className="bg-blob" />
-      </div>
-
       <Navbar active={activeSection} theme={theme} onSection={scrollTo} onToggleTheme={toggleTheme} />
 
       <main>

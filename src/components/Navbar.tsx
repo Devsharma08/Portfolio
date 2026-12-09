@@ -47,7 +47,6 @@ export default function Navbar({ active, theme, onSection, onToggleTheme }: Navb
   const searchResults = SEARCH_ITEMS.filter((item) =>
     item.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
   ).slice(0, 8);
-  const isWorkActive = active === 'work';
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -93,7 +92,7 @@ export default function Navbar({ active, theme, onSection, onToggleTheme }: Navb
   };
 
   return (
-    <nav className={`navbar ${isWorkActive ? 'navbar-hidden' : ''}`} aria-label="Main navigation">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-inner">
         <button
           className="brand"
