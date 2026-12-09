@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Award, Code2, Github, Trophy } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
-import SectionTitle from './SectionTitle';
+import ScrollSection from './ScrollSection';
 
 interface GitHubDay {
   date: string;
@@ -65,82 +65,79 @@ export default function Activity() {
   }, []);
 
   return (
-    <section id="activity" className="viewport-section" aria-labelledby="section-title-activity">
-      <SectionTitle
-        id="activity"
-        number="04"
-        label="Activity"
-        title="Every day adds up"
-        description="Daily contributions and problem-solving activity from my public profiles."
-      />
-      <div className="section-screen section-body-screen">
-        <div className="container">
-          <div className="activity-heatmaps">
-            <ActivityPanel
-              title="GitHub"
-              subtitle="Contribution activity"
-              icon={<Github size={19} aria-hidden="true" />}
-              state={github}
-              renderData={(data) => (
-                <>
-                  <div className="activity-total">
-                    <strong>{data.total.lastYear.toLocaleString()}</strong>
-                    <span>contributions in the last year</span>
-                  </div>
-                  <ContributionCalendar
-                    label="GitHub"
-                    days={data.contributions.map((day) => ({ ...day, future: false }))}
-                  />
-                </>
-              )}
-            />
+    <ScrollSection
+      id="activity"
+      number="04"
+      label="Activity"
+      title="Every day adds up"
+      description="Daily contributions and problem-solving activity from my public profiles."
+    >
+      <div className="container">
+        <div className="activity-heatmaps">
+          <ActivityPanel
+            title="GitHub"
+            subtitle="Contribution activity"
+            icon={<Github size={19} aria-hidden="true" />}
+            state={github}
+            renderData={(data) => (
+              <>
+                <div className="activity-total">
+                  <strong>{data.total.lastYear.toLocaleString()}</strong>
+                  <span>contributions in the last year</span>
+                </div>
+                <ContributionCalendar
+                  label="GitHub"
+                  days={data.contributions.map((day) => ({ ...day, future: false }))}
+                />
+              </>
+            )}
+          />
 
-            <ActivityPanel
-              title="LeetCode"
-              subtitle="Problem-solving activity"
-              icon={<Code2 size={19} aria-hidden="true" />}
-              state={leetcode}
-              renderData={(data) => (
-                <>
-                  <div className="activity-total">
-                    <strong>{data.totalSolved.toLocaleString()}</strong>
-                    <span>problems solved</span>
-                  </div>
-                  <ContributionCalendar
-                    label="LeetCode"
-                    days={Object.entries(data.submissionCalendar).map(([timestamp, count]) => ({
-                      date: new Date(Number(timestamp) * 1000).toISOString().slice(0, 10),
-                      count,
-                      level: levelForCount(count),
-                      future: false,
-                    }))}
-                  />
-                </>
-              )}
-            />
-          </div>
-
-          <div className="activity-highlights">
-            {PORTFOLIO_DATA.achievements.map((achievement, index) => (
-              <article key={achievement} className="activity-highlight card">
-                <span className="activity-icon" aria-hidden="true">
-                  {index === 0 ? <Award size={17} /> : <Trophy size={17} />}
-                </span>
-                <p>{achievement}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="activity-certifications">
-            <span>Certifications</span>
-            {PORTFOLIO_DATA.certifications.map((certification) => (
-              <span className="certification-pill" key={certification}>{certification}</span>
-            ))}
-          </div>
-          <p className="activity-attribution">Heatmaps refresh from public GitHub and LeetCode activity data.</p>
+          <ActivityPanel
+            title="LeetCode"
+            subtitle="Problem-solving activity"
+            icon={<Code2 size={19} aria-hidden="true" />}
+            state={leetcode}
+            renderData={(data) => (
+              <>
+                <div className="activity-total">
+                  <strong>{data.totalSolved.toLocaleString()}</strong>
+                  <span>problems solved</span>
+                </div>
+                <ContributionCalendar
+                  label="LeetCode"
+                  days={Object.entries(data.submissionCalendar).map(([timestamp, count]) => ({
+                    date: new Date(Number(timestamp) * 1000).toISOString().slice(0, 10),
+                    count,
+                    level: levelForCount(count),
+                    future: false,
+                  }))}
+                />
+              </>
+            )}
+          />
         </div>
+
+        <div className="activity-highlights">
+          {PORTFOLIO_DATA.achievements.map((achievement, index) => (
+            <article key={achievement} className="activity-highlight card">
+              <span className="activity-icon" aria-hidden="true">
+                {index === 0 ? <Award size={17} /> : <Trophy size={17} />}
+              </span>
+              <p>{achievement}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="activity-certifications">
+          <span>Certifications</span>
+          {PORTFOLIO_DATA.certifications.map((certification) => (
+            <span className="certification-pill" key={certification}>{certification}</span>
+          ))}
+        </div>
+        <p className="activity-attribution">Heatmaps refresh from public GitHub and LeetCode activity data.</p>
       </div>
-    </section>
+    </ScrollSection>
   );
 }
 

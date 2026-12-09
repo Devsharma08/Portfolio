@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
 import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
-import SectionTitle from './SectionTitle';
+import ScrollSection from './ScrollSection';
 
 type WorkItem = {
   name: string;
@@ -19,6 +20,13 @@ type WorkItem = {
   highlightTag?: string;
 };
 
+const sceneVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.04 },
+  },
+};
+
 export default function Work() {
   const { projects, uiSamples } = PORTFOLIO_DATA;
   const items = [
@@ -28,37 +36,84 @@ export default function Work() {
   ];
 
   return (
-    <section id="work" className="viewport-section work-section" aria-labelledby="section-title-work">
-      <SectionTitle
-        id="work"
-        number="02"
-        label="Work"
-        title="Build log"
-        description="Scroll through the work, or jump straight to the next section."
-      >
+    <ScrollSection
+      id="work"
+      className="work-section"
+      bodyClassName="work-body-screen"
+      dockHeader={false}
+      number="02"
+      label="Work"
+      title="Build log"
+      description="Scroll through the work, or jump straight to the next section."
+      coverAction={
         <a className="project-skip-link section-title-skip-link" href="#stack">
           Skip to Stack <ArrowDown size={14} aria-hidden="true" />
         </a>
-      </SectionTitle>
-      <div className="section-screen section-body-screen work-body-screen">
-        <div className="project-log">
-          {items.map((project, index) => (
-            <WorkCard
-              key={project.name}
-              project={project}
-              index={index}
-              total={items.length}
-            />
-          ))}
-        </div>
+      }
+    >
+      <div className="project-log">
+        {items.map((project, index) => (
+          <WorkCard
+            key={project.name}
+            project={project}
+            index={index}
+            total={items.length}
+          />
+        ))}
       </div>
-    </section>
+    </ScrollSection>
   );
 }
 
 function WorkCard({ project, index, total }: { project: WorkItem; index: number; total: number }) {
+  const reduceMotion = useReducedMotion() ?? false;
   const technologies = Array.from(new Set(project.stack.flatMap((group) => group.items)));
   const projectNumber = String(index + 1).padStart(2, '0');
+  const stageVariants: Variants = {
+    hidden: reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.985 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: reduceMotion ? 0 : 0.48, ease: 'easeOut' },
+    },
+  };
+  const titleVariants: Variants = {
+    hidden: reduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -18 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: reduceMotion ? 0 : 0.42, ease: 'easeOut' },
+    },
+  };
+  const statusVariants: Variants = {
+    hidden: reduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 14 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: reduceMotion ? 0 : 0.38, ease: 'easeOut' },
+    },
+  };
+  const descriptionVariants: Variants = {
+    hidden: reduceMotion ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 16, scale: 0.99 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      transition: { duration: reduceMotion ? 0 : 0.46, ease: 'easeOut' },
+    },
+  };
+  const toolsVariants: Variants = {
+    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.4, ease: 'easeOut' },
+    },
+  };
+  const counterVariants: Variants = {
+    hidden: { opacity: reduceMotion ? 1 : 0 },
+    visible: { opacity: 1, transition: { duration: reduceMotion ? 0 : 0.3 } },
+  };
   const stageStyle = {
     '--project-color': project.color,
     zIndex: index + 1,
@@ -68,11 +123,18 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
     : '#stack';
 
   return (
-    <article className="project-scene">
-      <div
+    <motion.article
+      className="project-scene"
+      variants={sceneVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.12 }}
+    >
+      <motion.div
         id={`project-${projectNumber}`}
         className="project-stage"
         style={stageStyle}
+        variants={stageVariants}
       >
         <div className="project-image" aria-hidden="true">
           {project.image ? (
@@ -94,19 +156,19 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
         </div>
 
         <div className="project-frame" aria-hidden="true" />
-        <header className="project-heading reveal project-item-reveal">
+        <motion.header className="project-heading" variants={titleVariants}>
           <span className="project-kicker"><Sparkles size={12} aria-hidden="true" /> QUEST {projectNumber}</span>
           <h3>{project.name}</h3>
           <span className="project-date">{project.date ?? 'DATE UNLISTED'}</span>
-        </header>
+        </motion.header>
 
-        <div className="project-status reveal project-item-reveal">
+        <motion.div className="project-status" variants={statusVariants}>
           <span className={`project-status-dot ${project.status}`} />
           <span>{project.status}</span>
           {project.featured && <span className="project-featured">{project.highlightTag ?? 'FEATURED'}</span>}
-        </div>
+        </motion.div>
 
-        <div className="project-description reveal project-item-reveal">
+        <motion.div className="project-description" variants={descriptionVariants}>
           <div className="project-description-label">
             <Radio size={13} aria-hidden="true" />
             <span>MISSION BRIEF</span>
@@ -134,9 +196,9 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
             </a>
             {index < total - 1 && <a href="#stack">Skip to Stack</a>}
           </div>
-        </div>
+        </motion.div>
 
-        <footer className="project-loadout reveal project-item-reveal">
+        <motion.footer className="project-loadout" variants={toolsVariants}>
           <div className="project-loadout-heading">
             <span>LOADOUT / TECH</span>
             <span>{technologies.length} ITEMS</span>
@@ -156,12 +218,16 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
               );
             })}
           </div>
-        </footer>
+        </motion.footer>
 
-        <span className="project-counter reveal project-item-reveal" aria-label={`Project ${index + 1} of ${total}`}>
+        <motion.span
+          className="project-counter"
+          variants={counterVariants}
+          aria-label={`Project ${index + 1} of ${total}`}
+        >
           {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
-        </span>
-      </div>
-    </article>
+        </motion.span>
+      </motion.div>
+    </motion.article>
   );
 }
