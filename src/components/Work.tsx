@@ -90,19 +90,19 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
         </div>
 
         <div className="project-frame" aria-hidden="true" />
-        <header className="project-heading">
+        <header className="project-heading reveal project-item-reveal">
           <span className="project-kicker"><Sparkles size={12} aria-hidden="true" /> QUEST {projectNumber}</span>
           <h3>{project.name}</h3>
           <span className="project-date">{project.date ?? 'DATE UNLISTED'}</span>
         </header>
 
-        <div className="project-status">
+        <div className="project-status reveal project-item-reveal">
           <span className={`project-status-dot ${project.status}`} />
           <span>{project.status}</span>
           {project.featured && <span className="project-featured">{project.highlightTag ?? 'FEATURED'}</span>}
         </div>
 
-        <div className="project-description">
+        <div className="project-description reveal project-item-reveal">
           <div className="project-description-label">
             <Radio size={13} aria-hidden="true" />
             <span>MISSION BRIEF</span>
@@ -132,7 +132,7 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
           </div>
         </div>
 
-        <footer className="project-loadout">
+        <footer className="project-loadout reveal project-item-reveal">
           <div className="project-loadout-heading">
             <span>LOADOUT / TECH</span>
             <span>{technologies.length} ITEMS</span>
@@ -154,7 +154,7 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
           </div>
         </footer>
 
-        <span className="project-counter" aria-label={`Project ${index + 1} of ${total}`}>
+        <span className="project-counter reveal project-item-reveal" aria-label={`Project ${index + 1} of ${total}`}>
           {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
         </span>
       </div>
