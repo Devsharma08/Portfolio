@@ -24,7 +24,6 @@ export interface Project {
   github: string;
   date?: string;
   image?: string;
-  imageFit?: 'cover' | 'contain';
   demo?: string;
   featured?: boolean;
   highlightTag?: string;
@@ -46,7 +45,6 @@ export interface UiSample {
   github: string;
   date?: string;
   image?: string;
-  imageFit?: 'cover' | 'contain';
   demo: string;
   features: string[];
   challenges?: UiChallenge[];
@@ -255,7 +253,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       status: "live",
       date: "JUN 2026",
       image: "/project-previews/vidsync.png",
-      imageFit: "contain",
       stack: [
         { label: "frontend & backend", items: ["Next.js", "React", "TypeScript", "Node.js", "Express.js"] },
         { label: "ai & data", items: ["Gemini API", "Ollama", "RAG", "Redis", "YouTube Data API"] },
@@ -292,7 +289,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       status: "live",
       date: "APR 2026",
       image: "/project-previews/campusfinder.svg",
-      imageFit: "contain",
       stack: [
         { label: "frontend", items: ["React 19", "Vite", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Lucide React"] },
         { label: "backend", items: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM"] },

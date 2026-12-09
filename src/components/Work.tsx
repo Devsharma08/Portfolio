@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
 
 type WorkItem = {
@@ -13,7 +13,6 @@ type WorkItem = {
   status: 'live' | 'beta' | 'wip';
   date?: string;
   image?: string;
-  imageFit?: 'cover' | 'contain';
   demo?: string;
   featured?: boolean;
   highlightTag?: string;
@@ -28,24 +27,26 @@ export default function Work() {
   ];
 
   return (
-    <section id="work" className="reveal reveal-delay-2">
+    <section id="work" className="work-section">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head work-section-head">
           <div className="kicker"><span className="num">02</span><span> · </span>Work</div>
-          <h2>Things I&rsquo;ve built</h2>
-          <p>One project at a time: the build log, the tools, and what shipped.</p>
+          <h2>Build log</h2>
+          <p>Scroll through the work, or jump straight to the next section.</p>
+          <a className="project-skip-link" href="#stack">
+            Skip to Stack <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
-
-        <div className="project-log">
-          {items.map((project, index) => (
-            <WorkCard
-              key={project.name}
-              project={project}
-              index={index}
-              total={items.length}
-            />
-          ))}
-        </div>
+      </div>
+      <div className="project-log">
+        {items.map((project, index) => (
+          <WorkCard
+            key={project.name}
+            project={project}
+            index={index}
+            total={items.length}
+          />
+        ))}
       </div>
     </section>
   );
@@ -56,12 +57,15 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
   const projectNumber = String(index + 1).padStart(2, '0');
   const stageStyle = {
     '--project-color': project.color,
-    '--project-image-fit': project.imageFit ?? 'cover',
   } as CSSProperties;
+  const nextProject = index < total - 1
+    ? `#project-${String(index + 2).padStart(2, '0')}`
+    : '#stack';
 
   return (
     <motion.article
-      className={`project-stage${project.imageFit === 'contain' ? ' project-image-contained' : ''}`}
+      id={`project-${projectNumber}`}
+      className="project-stage"
       style={stageStyle}
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -120,6 +124,13 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           )}
+        </div>
+        <div className="project-navigation-links">
+          <a href={nextProject}>
+            {index < total - 1 ? 'Next project' : 'Continue to Stack'}
+            <ArrowDown size={14} aria-hidden="true" />
+          </a>
+          {index < total - 1 && <a href="#stack">Skip to Stack</a>}
         </div>
       </div>
 
