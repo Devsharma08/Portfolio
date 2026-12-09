@@ -212,7 +212,12 @@ function ContributionCalendar({ label, days }: { label: string; days: GitHubDay[
 
   return (
     <div className="contribution-calendar">
-      <div className="heatmap-scroll">
+      <div
+        className="heatmap-scroll"
+        role="region"
+        aria-label={`${label} activity calendar; scroll horizontally to explore the year`}
+        tabIndex={0}
+      >
         <div className="heatmap-months" aria-hidden="true">
           <span />
           <div>{monthLabels}</div>

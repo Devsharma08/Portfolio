@@ -1092,7 +1092,7 @@ main {
 .heatmap-months,
 .heatmap-content {
   display: grid;
-  grid-template-columns: 31px minmax(420px, 1fr);
+  grid-template-columns: 31px minmax(0, 1fr);
   gap: 5px;
 }
 
@@ -1105,7 +1105,17 @@ main {
 .heatmap-months > div {
   position: relative;
   display: grid;
+  min-width: 0;
   grid-template-columns: repeat(53, minmax(0, 1fr));
+  column-gap: 2px;
+}
+
+.heatmap-months > div > span {
+  width: max-content;
+}
+
+.heatmap-months > div > span:last-child {
+  transform: translateX(-36%);
 }
 
 .heatmap-months span {
@@ -1114,28 +1124,32 @@ main {
 
 .heatmap-weekday-labels {
   display: grid;
-  grid-template-rows: repeat(7, 10px);
-  gap: 3px;
+  grid-template-rows: repeat(7, 9px);
+  gap: 2px;
   color: var(--text-muted);
   font-size: 8px;
-  line-height: 10px;
+  line-height: 9px;
 }
 
 .heatmap-grid {
-  display: flex;
-  gap: 3px;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: 2px;
 }
 
 .heatmap-week {
   display: grid;
-  grid-template-rows: repeat(7, 10px);
-  gap: 3px;
+  min-width: 0;
+  grid-template-rows: repeat(7, 9px);
+  gap: 2px;
 }
 
 .heatmap-day {
   display: block;
-  width: 9px;
+  width: 100%;
   height: 9px;
+  min-width: 0;
   border-radius: 2px;
   background: var(--surface-soft);
 }
@@ -1173,6 +1187,98 @@ main {
 .heatmap-legend .heatmap-day {
   width: 8px;
   height: 8px;
+}
+
+@media (max-width: 520px) {
+  .heatmap-scroll {
+    overflow-x: hidden;
+  }
+
+  .heatmap-months {
+    font-size: 7px;
+  }
+
+  .heatmap-months,
+  .heatmap-content {
+    width: 100%;
+    grid-template-columns: 31px minmax(0, 1fr);
+  }
+
+  .heatmap-months > div {
+    width: 100%;
+    grid-template-columns: repeat(53, minmax(0, 1fr));
+    column-gap: 1px;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(53, minmax(0, 1fr));
+    gap: 1px;
+  }
+
+  .heatmap-week {
+    grid-template-rows: repeat(7, 8px);
+    gap: 1px;
+  }
+
+  .heatmap-day {
+    width: 100%;
+    height: 5px;
+    min-width: 0;
+    align-self: center;
+  }
+
+  .heatmap-weekday-labels {
+    grid-template-rows: repeat(7, 8px);
+    gap: 1px;
+    font-size: 7px;
+    line-height: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .heatmap-scroll {
+    overflow-x: auto;
+  }
+
+  .heatmap-months,
+  .heatmap-content {
+    width: max-content;
+    grid-template-columns: 31px 633px;
+  }
+
+  .heatmap-months > div {
+    width: 633px;
+    grid-template-columns: repeat(52, 12px) 9px;
+    column-gap: 0;
+  }
+
+  .heatmap-grid {
+    display: flex;
+    width: 633px;
+    gap: 3px;
+  }
+
+  .heatmap-week {
+    width: 9px;
+    flex: 0 0 9px;
+    grid-template-rows: repeat(7, 9px);
+    gap: 3px;
+  }
+
+  .heatmap-day {
+    width: 9px;
+    min-width: 9px;
+    height: 9px;
+  }
+
+  .heatmap-weekday-labels {
+    grid-template-rows: repeat(7, 9px);
+    gap: 3px;
+    font-size: 8px;
+    line-height: 9px;
+  }
 }
 
 .activity-highlights {
