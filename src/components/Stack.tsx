@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
-import { getTechnologyIcon } from '../utils/technologyIcons';
+import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
 
 const TOOLKIT_ICONS: Record<string, LucideIcon> = {
   'Git Version Control': GitBranch,
@@ -82,7 +82,11 @@ function ToolGroup({ tools }: { tools: string[] }) {
         const Icon = getTechnologyIcon(tool);
         return (
           <span className="tool-chip" key={tool}>
-            <Icon size={16} aria-hidden="true" />
+            <Icon
+              size={16}
+              style={{ color: getTechnologyIconColor(tool) ?? 'var(--accent)' }}
+              aria-hidden="true"
+            />
             {tool}
           </span>
         );

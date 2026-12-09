@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
-import { getTechnologyIcon } from '../utils/technologyIcons';
+import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
 
 type WorkItem = {
   name: string;
@@ -65,14 +64,12 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
     : '#stack';
 
   return (
-    <motion.article
-      className="project-scene"
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
-    >
-      <div id={`project-${projectNumber}`} className="project-stage" style={stageStyle}>
+    <article className="project-scene">
+      <div
+        id={`project-${projectNumber}`}
+        className="project-stage reveal"
+        style={stageStyle}
+      >
         <div className="project-image" aria-hidden="true">
           {project.image ? (
             <img
@@ -145,7 +142,11 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
               const Icon = getTechnologyIcon(technology);
               return (
                 <span className="project-tech" key={technology}>
-                  <Icon size={15} aria-hidden="true" />
+                  <Icon
+                    size={15}
+                    style={{ color: getTechnologyIconColor(technology) ?? project.color }}
+                    aria-hidden="true"
+                  />
                   {technology}
                 </span>
               );
@@ -157,6 +158,6 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
           {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
         </span>
       </div>
-    </motion.article>
+    </article>
   );
 }
