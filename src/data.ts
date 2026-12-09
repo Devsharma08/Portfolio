@@ -22,6 +22,9 @@ export interface Project {
   status: 'live' | 'beta' | 'wip';
   stack: ProjectStack[];
   github: string;
+  date?: string;
+  image?: string;
+  imageFit?: 'cover' | 'contain';
   demo?: string;
   featured?: boolean;
   highlightTag?: string;
@@ -41,6 +44,9 @@ export interface UiSample {
   status: 'live' | 'beta' | 'wip';
   stack: ProjectStack[];
   github: string;
+  date?: string;
+  image?: string;
+  imageFit?: 'cover' | 'contain';
   demo: string;
   features: string[];
   challenges?: UiChallenge[];
@@ -244,9 +250,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "VidSync AI",
       desc: "YouTube stream analytics and RAG Q&A engine that syncs transcripts with live chat and streams answers with deep links.",
-      fullDesc: "Built a RAG pipeline that syncs YouTube transcripts with live chat and streams answers with deep links. Moved embedding generation to the Gemini API to reduce low-RAM crashes while keeping Ollama lightweight, and improved ingestion reliability with fallback strategies for YouTube cloud-IP authentication restrictions.",
+      fullDesc: "An AI stream-intelligence backend that ingests YouTube transcripts and live chat through a BullMQ pipeline, then generates transcript summaries with Ollama, comment sentiment with Grok, and timestamped RAG answers. Redis powers job progress, pub/sub, caching, and semantic vectors; updates stream to the client over SSE. Transcript retrieval uses authenticated InnerTube requests with proxy fallback.",
       color: "#e5c07b",
       status: "live",
+      date: "JUN 2026",
+      image: "/project-previews/vidsync.png",
+      imageFit: "contain",
       stack: [
         { label: "frontend & backend", items: ["Next.js", "React", "TypeScript", "Node.js", "Express.js"] },
         { label: "ai & data", items: ["Gemini API", "Ollama", "RAG", "Redis", "YouTube Data API"] },
@@ -263,6 +272,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "Built an asynchronous code-execution backend on AWS EC2 with BullMQ and Redis, running JavaScript, Python, Java, C, and C++ in isolated Docker sandboxes. Hardened execution with dropped Linux capabilities, read-only filesystems, and resource limits; verified behavior with 214 automated test cases. Added WebSocket 1v1 coding rooms with live progress sync, matchmaking, Elo scoring, and battle replay.",
       color: "#61afef",
       status: "live",
+      date: "MAY 2026",
+      image: "/project-previews/bracerce.png",
       stack: [
         { label: "frontend", items: ["React", "TypeScript", "Monaco Editor"] },
         { label: "backend & queues", items: ["Node.js", "GraphQL", "BullMQ", "Redis"] },
@@ -279,6 +290,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "CampusFinder is an AI-powered college discovery and admission predictor platform. It enables students to discover institutions with infinite scrolling, predict their admission chances using Google's Gemini 1.5 Flash API based on rank details, compare up to 3 institutions side-by-side on a floating tray, and discuss via a real-time Q&A community powered by Supabase Realtime Channels. Sourced dynamically via public HipoLabs Universities data with custom rank distribution schemas.",
       color: "#e5c07b",
       status: "live",
+      date: "APR 2026",
+      image: "/project-previews/campusfinder.svg",
+      imageFit: "contain",
       stack: [
         { label: "frontend", items: ["React 19", "Vite", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Lucide React"] },
         { label: "backend", items: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM"] },
@@ -293,6 +307,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "GifLab is a client-side media editor that processes GIF and MP4 conversions directly in the browser using FFmpeg WebAssembly. By processing video filters, stickers, text overlays, and compression completely on the client side, it eliminates server processing delays. Employs Cloudinary CDN compressions, dynamic API fetches, and infinite scroll viewports.",
       color: "#c678dd",
       status: "live",
+      date: "DEC 2025",
       stack: [
         { label: "core engine", items: ["Vite", "React.js", "FFmpeg WASM", "Tailwind CSS"] },
         { label: "integrations", items: ["Cloudinary CDN", "Giphy API", "IntersectionObserver API"] }
@@ -309,6 +324,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "An advanced frontend clone focusing on Three.js 3D model rendering, scroll-bound entrance timelines, and high-fidelity video carousel progression. Focuses on premium Apple-standard animations and pixel-perfect layouts.",
       color: "#56b6c2",
       status: "live",
+      date: "DATE UNLISTED",
       stack: [
         { label: "frontend & 3D", items: ["React.js", "Vite", "Three.js", "React Three Fiber", "React Three Drei", "GSAP (ScrollTrigger)", "Tailwind CSS"] }
       ],
@@ -346,6 +362,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "A landing page recreation built to study modern SaaS landing designs. Implements smooth parallax scrolling elements, custom SVG-bordered vectors, conic gradients, and scroll lock controls to deliver a premium user experience.",
       color: "#98c379",
       status: "live",
+      date: "APR 2026",
       stack: [
         { label: "frontend", items: ["React 19", "Tailwind CSS v4", "Vite 8", "React Just Parallax", "Body Scroll Lock", "React Router DOM"] }
       ],
@@ -378,6 +395,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "OH Studio is a custom-designed frontend portfolio replica focusing heavily on high-end animations, interactive transitions, and modern aesthetics. Utilizes native Framer Motion timelines for fluid scrolling loops and hover-bound gestures. Includes high-resolution media handling with inline, muted, auto-playing background videos and responsive vector graphics.",
       color: "#c678dd",
       status: "live",
+      date: "APR 2026",
       stack: [
         { label: "frontend", items: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Lottie React", "Lucide React"] }
       ],
@@ -409,6 +427,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "A detailed frontend recreation of the design language of Basic Agency, showcasing staggered entrance animations, scroll-triggered theme shifts, and custom video transitions. Integrates IntersectionObserver to toggle application styles dynamically based on the user's scroll position.",
       color: "#61afef",
       status: "live",
+      date: "MAY 2026",
       stack: [
         { label: "frontend", items: ["React 19", "Vite 8", "Tailwind CSS v4", "tailwindcss-animate"] }
       ],
@@ -438,6 +457,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       fullDesc: "A detailed frontend clone showcasing synchronized scroll-spying, dynamically transitioning viewport backgrounds, and zero-dependency CSS snap-scrolling. Employs pointer-event overrides to allow smooth navigation interaction without layout conflicts.",
       color: "#e5c07b",
       status: "live",
+      date: "APR 2026",
       stack: [
         { label: "frontend", items: ["React.js", "Vite", "Tailwind CSS", "Intersection Observer API", "CSS Scroll Snapping"] }
       ],

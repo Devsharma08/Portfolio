@@ -1,12 +1,31 @@
 import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight, ExternalLink, Github, Radio, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data';
-import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
+
+type WorkItem = {
+  name: string;
+  desc: string;
+  fullDesc: string;
+  stack: { label: string; items: string[] }[];
+  github: string;
+  color: string;
+  status: 'live' | 'beta' | 'wip';
+  date?: string;
+  image?: string;
+  imageFit?: 'cover' | 'contain';
+  demo?: string;
+  featured?: boolean;
+  highlightTag?: string;
+};
 
 export default function Work() {
-  const { projects } = PORTFOLIO_DATA;
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const { projects, uiSamples } = PORTFOLIO_DATA;
+  const items = [
+    ...projects.filter((project) => project.featured),
+    ...projects.filter((project) => !project.featured),
+    ...uiSamples,
+  ];
 
   return (
     <section id="work" className="reveal reveal-delay-2">
@@ -14,93 +33,111 @@ export default function Work() {
         <div className="section-head">
           <div className="kicker"><span className="num">02</span><span> · </span>Work</div>
           <h2>Things I&rsquo;ve built</h2>
-          <p>Side projects and client work — each one live, most of them open source.</p>
+          <p>One project at a time: the build log, the tools, and what shipped.</p>
         </div>
 
-        {featured.length > 0 && (
-          <>
-            <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--text-muted)', marginBottom: 20 }}>Featured</div>
-            <div className="card-grid">
-              {featured.map((proj) => <WorkCard key={proj.name} project={proj} />)}
-            </div>
-          </>
-        )}
-
-        {rest.length > 0 && (
-          <>
-            <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--text-muted)', marginTop: 48, marginBottom: 20 }}>Also shipped</div>
-            <div className="card-grid">
-              {rest.map((proj) => <WorkCard key={proj.name} project={proj} />)}
-            </div>
-          </>
-        )}
-
-        {PORTFOLIO_DATA.uiSamples.length > 0 && (
-          <>
-            <div style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--text-muted)', marginTop: 48, marginBottom: 20 }}>UI explorations</div>
-            <div className="card-grid">
-              {PORTFOLIO_DATA.uiSamples.map((sample) => (
-                <WorkCard key={sample.name} project={sample} />
-              ))}
-            </div>
-          </>
-        )}
+        <div className="project-log">
+          {items.map((project, index) => (
+            <WorkCard
+              key={project.name}
+              project={project}
+              index={index}
+              total={items.length}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-type WorkItem = {
-  name: string;
-  desc: string;
-  stack: { items: string[] }[];
-  github: string;
-  color: string;
-  status: 'live' | 'beta' | 'wip';
-  demo?: string;
-  featured?: boolean;
-};
+function WorkCard({ project, index, total }: { project: WorkItem; index: number; total: number }) {
+  const technologies = Array.from(new Set(project.stack.flatMap((group) => group.items)));
+  const projectNumber = String(index + 1).padStart(2, '0');
+  const stageStyle = {
+    '--project-color': project.color,
+    '--project-image-fit': project.imageFit ?? 'cover',
+  } as CSSProperties;
 
-function WorkCard({ project }: { project: WorkItem }) {
   return (
     <motion.article
-      whileHover={{ y: -5 }}
-      className="work-card card"
-      style={{ '--art-color': project.color } as CSSProperties}
+      className={`project-stage${project.imageFit === 'contain' ? ' project-image-contained' : ''}`}
+      style={stageStyle}
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <div className="work-art" aria-hidden="true">
-        <div className="work-art-grid" />
-        <span className="work-art-monogram">
-          {(project.name.split(/\s+/).length > 1
-            ? project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3)
-            : project.name.slice(0, 3)).toUpperCase()}
-        </span>
-        <span className="work-art-caption">DEV SHARMA <span>—</span> SELECTED WORK</span>
-        <span className="work-art-status">{project.status}</span>
-        {project.featured && <span className="work-art-featured">FEATURED</span>}
-      </div>
-      <div className="work-card-body">
-        <div className="work-card-heading">
-          <div>
-            <h3>{project.name}</h3>
-            <p>{project.desc}</p>
+      <div className="project-image" aria-hidden="true">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt=""
+            loading="lazy"
+            className="project-image-source"
+          />
+        ) : (
+          <div className="project-image-fallback">
+            <span className="project-image-orbit" />
+            <span className="project-image-mark">
+              {project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3).toUpperCase()}
+            </span>
+            <span className="project-image-caption">PROJECT VISUAL // FIELD RECORD</span>
           </div>
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="work-source" aria-label={`View ${project.name} source on GitHub`} title="View source">
-            <Github size={17} aria-hidden="true" />
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="work-tags">
-          {project.stack.flatMap((stack) => stack.items).slice(0, 5).map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-        {project.demo && (
-          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="work-demo">
-            View project <ExternalLink size={13} aria-hidden="true" />
-          </a>
         )}
       </div>
+
+      <div className="project-frame" aria-hidden="true" />
+      <header className="project-heading">
+        <span className="project-kicker"><Sparkles size={12} aria-hidden="true" /> QUEST {projectNumber}</span>
+        <h3>{project.name}</h3>
+        <span className="project-date">{project.date ?? 'DATE UNLISTED'}</span>
+      </header>
+
+      <div className="project-status">
+        <span className={`project-status-dot ${project.status}`} />
+        <span>{project.status}</span>
+        {project.featured && <span className="project-featured">{project.highlightTag ?? 'FEATURED'}</span>}
+      </div>
+
+      <div className="project-description">
+        <div className="project-description-label">
+          <Radio size={13} aria-hidden="true" />
+          <span>MISSION BRIEF</span>
+          <span className="project-description-rule" />
+        </div>
+        <p>{project.fullDesc}</p>
+        <div className="project-links">
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
+            <Github size={15} aria-hidden="true" />
+            Source code
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
+              <ExternalLink size={14} aria-hidden="true" />
+              Play demo
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      <footer className="project-loadout">
+        <div className="project-loadout-heading">
+          <span>LOADOUT / TECH</span>
+          <span>{technologies.length} ITEMS</span>
+        </div>
+        <div className="project-technologies">
+          {technologies.map((technology) => (
+            <span className="project-tech" key={technology}>{technology}</span>
+          ))}
+        </div>
+      </footer>
+
+      <span className="project-counter" aria-label={`Project ${index + 1} of ${total}`}>
+        {projectNumber}<span> / {String(total).padStart(2, '0')}</span>
+      </span>
     </motion.article>
   );
 }
