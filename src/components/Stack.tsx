@@ -33,32 +33,30 @@ export default function Stack() {
       title="Tools I reach for"
       description="Technologies I use to design, build, and ship dependable products."
     >
-      <div className="container">
-        <ul className="sr-only">
-          {tools.map((tool) => <li key={tool}>{tool}</li>)}
-        </ul>
-        <div className="tool-marquees" aria-hidden="true">
-          <ToolMarquee tools={tools.filter((_, index) => index % 2 === 0)} direction="forward" />
-          <ToolMarquee tools={tools.filter((_, index) => index % 2 === 1)} direction="reverse" />
-        </div>
+      <ul className="sr-only">
+        {tools.map((tool) => <li key={tool}>{tool}</li>)}
+      </ul>
+      <div className="tool-marquees" aria-hidden="true">
+        <ToolMarquee tools={tools.filter((_, index) => index % 2 === 0)} direction="forward" />
+        <ToolMarquee tools={tools.filter((_, index) => index % 2 === 1)} direction="reverse" />
+      </div>
 
-        <div className="other-skills-panel">
-          <div className="toolkit-heading">
-            <span className="toolkit-heading-icon"><Sparkles size={19} aria-hidden="true" /></span>
-            <h3>Also in the toolkit</h3>
-            <p>Small habits and tools that make the whole workflow better.</p>
-          </div>
-          <div className="toolkit-list">
-            {otherSkills.map((skill) => {
-              const Icon = TOOLKIT_ICONS[skill.name];
-              return (
-                <div className="toolkit-chip" key={skill.name}>
-                  <span><Icon size={17} aria-hidden="true" /></span>
-                  {skill.name}
-                </div>
-              );
-            })}
-          </div>
+      <div className="other-skills-panel">
+        <div className="toolkit-heading">
+          <span className="toolkit-heading-icon"><Sparkles size={19} aria-hidden="true" /></span>
+          <h3>Also in the toolkit</h3>
+          <p>Small habits and tools that make the whole workflow better.</p>
+        </div>
+        <div className="toolkit-list">
+          {otherSkills.map((skill) => {
+            const Icon = TOOLKIT_ICONS[skill.name];
+            return (
+              <div className="toolkit-chip" key={skill.name}>
+                <span><Icon size={17} aria-hidden="true" /></span>
+                {skill.name}
+              </div>
+            );
+          })}
         </div>
       </div>
     </ScrollSection>
