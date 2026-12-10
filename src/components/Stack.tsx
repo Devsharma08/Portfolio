@@ -1,6 +1,5 @@
 import {
   CloudCog,
-  Film,
   GitBranch,
   Send,
   Sparkles,
@@ -14,11 +13,10 @@ import ScrollSection from './ScrollSection';
 
 const TOOLKIT_ICONS: Record<string, LucideIcon> = {
   'Git Version Control': GitBranch,
-  'TDD & Unit Testing': TestTube2,
-  'Agile / Scrum Sprints': Workflow,
-  'FFmpeg WASM & Video Processing': Film,
-  'API Testing (Postman)': Send,
-  'Oracle Cloud Infrastructure': CloudCog,
+  'Jest Testing': TestTube2,
+  'Postman API Testing': Send,
+  'GitHub Actions': Workflow,
+  'Oracle Cloud Certifications': CloudCog,
 };
 
 export default function Stack() {
@@ -36,9 +34,16 @@ export default function Stack() {
       <ul className="sr-only">
         {tools.map((tool) => <li key={tool}>{tool}</li>)}
       </ul>
-      <div className="tool-marquees" aria-hidden="true">
-        <ToolMarquee tools={tools.filter((_, index) => index % 2 === 0)} direction="forward" />
-        <ToolMarquee tools={tools.filter((_, index) => index % 2 === 1)} direction="reverse" />
+      <div className="tool-categories" aria-hidden="true">
+        {skills.map((group, index) => (
+          <div className="tool-category" key={group.label}>
+            <span className="tool-category-label">{group.label}</span>
+            <ToolMarquee
+              tools={group.skills.map((skill) => skill.name)}
+              direction={index % 2 === 0 ? 'forward' : 'reverse'}
+            />
+          </div>
+        ))}
       </div>
 
       <div className="other-skills-panel">

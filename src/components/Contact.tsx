@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Clock3,
   Code2,
   FileText,
   Globe,
@@ -56,8 +55,6 @@ export default function Contact() {
 
           <div className="contact-facts">
             <span><MapPin size={15} aria-hidden="true" />{profile.location}</span>
-            <span><Clock3 size={15} aria-hidden="true" />{profile.timezone}</span>
-            <span>Replies in {profile.responseTime}</span>
           </div>
         </div>
 

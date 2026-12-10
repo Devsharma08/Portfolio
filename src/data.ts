@@ -99,11 +99,13 @@ export interface PortfolioData {
   }[];
 }
 
+export const PROJECTS_TO_DISPLAY: ReadonlySet<string> = new Set(['VidSync AI', 'BraceRCE', 'GifLab']);
+
 export const PORTFOLIO_DATA: PortfolioData = {
   profile: {
     name: "Dev Sharma",
     username: "Devsharma08",
-    title: "Full-Stack Developer | Cloud, DevOps & AI Integration",
+    title: "Full-Stack Developer",
     status: "Open to Internships & Full-Time Roles",
     location: "Almora, India",
     available: true,
@@ -111,10 +113,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
     responseTime: "< 12 hours",
     roles: [
       "Full-Stack Developer",
-      "Cloud & DevOps Engineer",
-      "AI & Real-Time Streaming Specialist"
+      "MERN / MEAN Stack",
+      "AI & Real-Time Applications"
     ],
-    summary: "Full-stack developer building cloud-native apps and AI-powered products, from clean APIs to real-time experiences. Experienced with React, Node.js, Docker, and AWS."
+    summary: "Full-stack developer experienced with React, Node.js, TypeScript, cloud infrastructure, and building web applications, APIs, and AI-powered projects."
   },
   
   education: [
@@ -124,12 +126,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       desc: "2023 – 2027",
       score: "7.7 / 10 CGPA"
     },
-    {
-      level: "Class XII, Computer Science",
-      school: "PSM Public School, Delhi",
-      desc: "Completed with High First Division, Focus on Mathematics & C++",
-      score: "Graduated 2022"
-    }
   ],
   
   skills: [
@@ -137,78 +133,78 @@ export const PORTFOLIO_DATA: PortfolioData = {
       label: "Languages",
       color: "#c678dd",
       skills: [
-        { name: "TypeScript / JavaScript", pct: 95 },
+        { name: "JavaScript (ES6+)", pct: 95 },
+        { name: "TypeScript", pct: 92 },
         { name: "Python", pct: 85 },
-        { name: "SQL", pct: 88 },
-        { name: "C / C++", pct: 80 },
-        { name: "Java", pct: 75 }
+        { name: "Java", pct: 75 },
+        { name: "SQL", pct: 88 }
       ]
     },
     {
       label: "Frontend",
       color: "#61afef",
       skills: [
-        { name: "React.js / Next.js", pct: 92 },
-        { name: "Tailwind CSS", pct: 95 },
+        { name: "React", pct: 92 },
+        { name: "Next.js", pct: 88 },
         { name: "Angular", pct: 80 },
-        { name: "Monaco Editor Integration", pct: 88 },
-        { name: "Responsive UI/UX", pct: 90 }
+        { name: "Tailwind CSS", pct: 95 },
+        { name: "HTML5", pct: 88 },
+        { name: "CSS3", pct: 88 }
       ]
     },
     {
       label: "Backend & APIs",
       color: "#98c379",
       skills: [
-        { name: "Node.js / Express.js", pct: 90 },
+        { name: "Node.js", pct: 90 },
+        { name: "Express.js", pct: 88 },
         { name: "FastAPI", pct: 85 },
-        { name: "REST APIs & GraphQL", pct: 92 },
-        { name: "WebSockets / SSE", pct: 88 },
-        { name: "JWT & RBAC Auth Middleware", pct: 88 },
-        { name: "BullMQ", pct: 78 }
+        { name: "REST APIs", pct: 92 },
+        { name: "GraphQL", pct: 86 },
+        { name: "WebSockets", pct: 88 },
+        { name: "Server-Sent Events (SSE)", pct: 88 },
+        { name: "JWT", pct: 88 },
+        { name: "RBAC", pct: 88 }
       ]
     },
     {
-      label: "Cloud & DevOps",
+      label: "Data & Infra",
       color: "#e5c07b",
       skills: [
-        { name: "Vercel / Render / Linux / VPS", pct: 90 },
-        { name: "AWS EC2 & Cloud AI Deployment", pct: 85 },
-        { name: "Docker & Docker Compose", pct: 80 },
-        { name: "GitHub Actions CI/CD", pct: 75 },
+        { name: "PostgreSQL", pct: 88 },
+        { name: "MongoDB", pct: 90 },
+        { name: "Prisma", pct: 92 },
+        { name: "Redis", pct: 80 },
+        { name: "BullMQ", pct: 78 },
+        { name: "Docker", pct: 80 },
+        { name: "AWS EC2", pct: 85 },
+        { name: "GitHub Actions", pct: 75 },
+        { name: "CI/CD", pct: 75 }
       ]
     },
     {
-      label: "AI, Streaming & Docs",
+      label: "AI, Agents & Tools",
       color: "#e06c75",
       skills: [
         { name: "Gemini API", pct: 90 },
-        { name: "Ollama & Cloud AI Model Deployment", pct: 90 },
-        { name: "MCP & n8n Automation", pct: 85 },
-        { name: "PaddleOCR & RAG Pipelines", pct: 88 },
-        { name: "Server-Sent Events (SSE) Streaming", pct: 92 },
-        { name: "nomic-embed & RAG Pipelines", pct: 88 },
-        { name: "OpenAPI Documentation & Swagger", pct: 90 }
-      ]
-    },
-    {
-      label: "Databases & ORMs",
-      color: "#56b6c2",
-      skills: [
-        { name: "PostgreSQL / MySQL", pct: 88 },
-        { name: "MongoDB & Mongoose", pct: 90 },
-        { name: "Prisma ORM", pct: 92 },
-        { name: "Redis Caching", pct: 80 }
+        { name: "RAG", pct: 88 },
+        { name: "Ollama", pct: 90 },
+        { name: "MCP (Model Context Protocol)", pct: 85 },
+        { name: "n8n (Workflow Automation)", pct: 85 },
+        { name: "PaddleOCR", pct: 88 },
+        { name: "Jest", pct: 88 },
+        { name: "Postman", pct: 85 },
+        { name: "Git", pct: 90 }
       ]
     }
   ],
   
   otherSkills: [
     { name: "Git Version Control", emoji: "🐙" },
-    { name: "TDD & Unit Testing", emoji: "🧪" },
-    { name: "Agile / Scrum Sprints", emoji: "🏂" },
-    { name: "FFmpeg WASM & Video Processing", emoji: "🎥" },
-    { name: "API Testing (Postman)", emoji: "🚀" },
-    { name: "Oracle Cloud Infrastructure", emoji: "☁️" }
+    { name: "Jest Testing", emoji: "🧪" },
+    { name: "Postman API Testing", emoji: "🚀" },
+    { name: "GitHub Actions", emoji: "⚙️" },
+    { name: "Oracle Cloud Certifications", emoji: "☁️" }
   ],
   
   experience: [
@@ -250,40 +246,34 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "VidSync AI",
       desc: "YouTube stream analytics and RAG Q&A engine that syncs transcripts with live chat and streams answers with deep links.",
-      problem: "Viewers need to make sense of long broadcasts and fast-moving live chat without losing context or searching manually.",
-      fullDesc: "An AI stream-intelligence backend that ingests YouTube transcripts and live chat through a BullMQ pipeline, then generates transcript summaries with Ollama, comment sentiment with Grok, and timestamped RAG answers. Redis powers job progress, pub/sub, caching, and semantic vectors; updates stream to the client over SSE. Transcript retrieval uses authenticated InnerTube requests with proxy fallback.",
+      problem: "Finding useful context in a YouTube stream means connecting the video transcript with its live chat.",
+      fullDesc: "Built a RAG pipeline that syncs YouTube transcripts with live chat and streams answers with deep links. Moved embedding generation to the Gemini API to reduce low-memory crashes while keeping Ollama lightweight, and added fallback handling for YouTube cloud-IP authentication restrictions.",
       color: "#e5c07b",
       status: "live",
-      date: "JUN 2026",
+      date: "MAY – JUN 2026",
       image: "/project-previews/vidsync.png",
       stack: [
-        { label: "frontend & backend", items: ["Next.js", "React", "TypeScript", "Node.js", "Express.js"] },
-        { label: "ai & data", items: ["Gemini API", "Ollama", "RAG", "Redis", "YouTube Data API"] },
-        { label: "streaming & deployment", items: ["Server-Sent Events (SSE)", "Docker"] }
+        { label: "app", items: ["Next.js", "React", "TypeScript", "Node.js", "Express.js"] },
+        { label: "AI & data", items: ["Redis", "Gemini API", "Ollama", "YouTube Data API", "RAG"] },
+        { label: "delivery", items: ["Server-Sent Events (SSE)", "Docker"] }
       ],
       github: "https://github.com/Devsharma08/VidSync_Backend",
       demo: "https://vidsync.devsharma.dev",
-      featured: true,
-      highlightTag: "TOP AI SYSTEM"
     },
     {
       name: "BraceRCE",
       desc: "Remote code execution IDE and competitive coding platform with isolated sandboxes and real-time 1v1 coding rooms.",
-      problem: "Coding learners need to run multiple languages and practice head-to-head without local setup or unsafe shared execution.",
-      fullDesc: "Built an asynchronous code-execution backend on AWS EC2 with BullMQ and Redis, running JavaScript, Python, Java, C, and C++ in isolated Docker sandboxes. Hardened execution with dropped Linux capabilities, read-only filesystems, and resource limits; verified behavior with 214 automated test cases. Added WebSocket 1v1 coding rooms with live progress sync, matchmaking, Elo scoring, and battle replay.",
+      problem: "Developers need a way to run code in multiple languages and compete in live coding rooms.",
+      fullDesc: "Built an async code-execution backend on AWS EC2 with BullMQ and Redis, running five languages in isolated Docker sandboxes. Added WebSocket 1v1 rooms with live progress, matchmaking, Elo scoring, and replay; verified with 214 automated tests.",
       color: "#61afef",
       status: "live",
-      date: "MAY 2026",
+      date: "APR – AUG 2026",
       image: "/project-previews/bracerce.png",
       stack: [
-        { label: "frontend", items: ["React", "TypeScript", "Monaco Editor"] },
-        { label: "backend & queues", items: ["Node.js", "GraphQL", "BullMQ", "Redis"] },
-        { label: "infrastructure", items: ["Docker", "AWS EC2", "PostgreSQL", "Prisma"] }
+        { label: "core stack", items: ["Node.js", "TypeScript", "BullMQ", "Redis", "Docker", "AWS EC2", "PostgreSQL"] }
       ],
       github: "https://github.com/Devsharma08/BRACE_RCE",
       demo: "https://bracerce.devsharma.dev",
-      featured: true,
-      highlightTag: "FEATURED"
     },
     {
       name: "CampusFinder",
@@ -304,15 +294,13 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
       name: "GifLab",
-      desc: "Browser-native GIF and video manipulation engine running locally via FFmpeg WASM.",
-      problem: "Simple GIF and video edits often require uploading files or waiting on server processing, even when the work could happen locally.",
-      fullDesc: "GifLab is a client-side media editor that processes GIF and MP4 conversions directly in the browser using FFmpeg WebAssembly. By processing video filters, stickers, text overlays, and compression completely on the client side, it eliminates server processing delays. Employs Cloudinary CDN compressions, dynamic API fetches, and infinite scroll viewports.",
+      desc: "A browser-based GIF and video editing project.",
+      problem: "Editing a GIF or video should be straightforward and quick.",
+      fullDesc: "Built a browser-based editing experience for GIFs and video, focused on simple media workflows.",
       color: "#c678dd",
       status: "live",
-      date: "DEC 2025",
       stack: [
-        { label: "core engine", items: ["Vite", "React.js", "FFmpeg WASM", "Tailwind CSS"] },
-        { label: "integrations", items: ["Cloudinary CDN", "Giphy API", "IntersectionObserver API"] }
+        { label: "frontend", items: ["React"] }
       ],
       github: "https://github.com/Devsharma08/GifLab",
       demo: "https://gif-lab.vercel.app"

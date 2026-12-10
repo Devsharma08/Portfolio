@@ -55,9 +55,8 @@ const GROUP_ICONS: Record<string, React.ElementType> = {
   Languages: LucideCode,
   Frontend: LucideCode,
   'Backend & APIs': LucideCode,
-  'Cloud & DevOps': LucideCode,
-  'AI, Streaming & Docs': LucideCode,
-  'Databases & ORMs': LucideCode,
+  'Data & Infra': LucideCode,
+  'AI, Agents & Tools': LucideCode,
 };
 
 export default function SkillsDashboard() {

@@ -1,13 +1,11 @@
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
-import { PORTFOLIO_DATA, type Project } from '../data';
+import { PORTFOLIO_DATA, PROJECTS_TO_DISPLAY, type Project } from '../data';
 import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
 import ScrollSection from './ScrollSection';
 
-const PROJECTS_TO_SHOW = new Set(['VidSync AI', 'BraceRCE', 'GifLab']);
-
 export default function Work() {
-  const items = PORTFOLIO_DATA.projects.filter((project) => PROJECTS_TO_SHOW.has(project.name));
+  const items = PORTFOLIO_DATA.projects.filter((project) => PROJECTS_TO_DISPLAY.has(project.name));
 
   return (
     <ScrollSection
@@ -101,7 +99,7 @@ function ProjectStory({ project, index, total }: { project: Project; index: numb
             <span>Project visuals coming soon</span>
           </div>
         )}
-        <figcaption>{project.name} · {project.featured ? project.highlightTag ?? 'Featured project' : 'Project preview'}</figcaption>
+        <figcaption>{project.name} · Project preview</figcaption>
       </figure>
 
       <footer className="project-story-actions">

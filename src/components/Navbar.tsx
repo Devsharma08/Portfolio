@@ -1,7 +1,7 @@
 import React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Sun, Moon, Menu, X, Mail, Linkedin, Github, Globe, Code2, FileText, Search, ArrowUpRight } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data';
+import { PORTFOLIO_DATA, PROJECTS_TO_DISPLAY } from '../data';
 
 interface NavbarProps {
   active: string;
@@ -30,8 +30,9 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 const SEARCH_ITEMS = [
   { id: 'home', label: 'Home', category: 'Section' },
   ...LINKS.map((link) => ({ id: link.id, label: link.label, category: 'Section' })),
-  ...PORTFOLIO_DATA.projects.map((project) => ({ id: 'work', label: project.name, category: 'Project' })),
-  ...PORTFOLIO_DATA.uiSamples.map((sample) => ({ id: 'work', label: sample.name, category: 'Project' })),
+  ...PORTFOLIO_DATA.projects
+    .filter((project) => PROJECTS_TO_DISPLAY.has(project.name))
+    .map((project) => ({ id: 'work', label: project.name, category: 'Project' })),
 ];
 
 export default function Navbar({ active, theme, onSection, onToggleTheme }: NavbarProps) {

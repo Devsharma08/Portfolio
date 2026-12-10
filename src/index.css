@@ -810,16 +810,35 @@ main {
   color: var(--accent);
 }
 
-.tool-marquees {
+.tool-categories {
   display: grid;
-  gap: 10px;
-  overflow: hidden;
-  padding-block: 4px 12px;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  gap: 2px;
+}
+
+.tool-category {
+  display: grid;
+  min-width: 0;
+  min-height: 58px;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-category-label {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .tool-marquee {
+  min-width: 0;
   overflow: hidden;
+  padding-block: 5px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent);
 }
 
 .tool-marquee-track {
@@ -842,12 +861,13 @@ main {
   display: flex;
   flex: 0 0 auto;
   gap: 9px;
-  padding-right: 9px;
+  padding-inline: 8px;
 }
 
 .tool-chip {
   display: inline-flex;
   min-height: 42px;
+  flex: 0 0 auto;
   align-items: center;
   gap: 9px;
   padding: 0 14px;
@@ -1760,6 +1780,16 @@ footer {
     font-size: clamp(36px, 8.5vw, 54px);
   }
 
+  .tool-category {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 8px;
+  }
+
+  .tool-category-label {
+    margin-bottom: 2px;
+  }
+
   .activity-heatmaps,
   .education-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1840,6 +1870,10 @@ footer {
   .hero-title-letter {
     animation: none;
     transform: none;
+  }
+
+  .tool-marquee-track {
+    animation: none;
   }
 
   .hero::before {
