@@ -18,19 +18,19 @@ export default function Work() {
     <ScrollSection
       id="work"
       className="work-section"
-      number="02"
+      number="01"
       label="Work"
-      title="Selected work"
-      description="A few products and experiments I’ve helped bring to life."
+      title="Projects, in context"
+      description="The problems I set out to solve, how I approached them, and what I built."
       action={
         <a className="project-skip-link section-title-skip-link" href="#stack">
           Explore my stack <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       }
     >
-      <div className="project-grid">
+      <div className="project-stories">
         {items.map((project, index) => (
-          <WorkCard
+          <ProjectStory
             key={project.name}
             project={project}
             index={index}
@@ -42,50 +42,42 @@ export default function Work() {
   );
 }
 
-function WorkCard({ project, index, total }: { project: WorkItem; index: number; total: number }) {
+function ProjectStory({ project, index, total }: { project: WorkItem; index: number; total: number }) {
   const technologies = Array.from(new Set(project.stack.flatMap((group) => group.items)));
   const projectNumber = String(index + 1).padStart(2, '0');
 
   return (
     <article
-      className="project-card"
+      className="project-story"
+      id={`project-${projectNumber}`}
       style={{ '--project-color': project.color } as CSSProperties}
     >
-      <div className="project-card-visual">
-        <div className="project-image">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={`${project.name} project preview`}
-              loading="lazy"
-            />
-          ) : (
-            <div className="project-image-fallback">
-              <span className="project-image-mark" aria-hidden="true">
-                {project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3).toUpperCase()}
-              </span>
-              <span>{project.featured ? 'Featured project' : 'Selected experiment'}</span>
-            </div>
-          )}
+      <header className="project-story-heading">
+        <div>
+          <span className="project-story-kicker">
+            Project {projectNumber} of {String(total).padStart(2, '0')} <span aria-hidden="true">·</span> {project.date ?? 'Selected work'}
+          </span>
+          <h3>{project.name}</h3>
         </div>
         <span className={`project-status status-${project.status}`}>
           <span className="project-status-dot" />
           {project.status}
         </span>
-        {project.featured && <span className="project-featured">{project.highlightTag ?? 'Featured'}</span>}
+      </header>
+
+      <div className="project-story-narrative">
+        <section className="project-story-block">
+          <span className="project-story-label">The problem</span>
+          <p>{project.problem}</p>
+        </section>
+        <section className="project-story-block project-story-solution">
+          <span className="project-story-label">My solution</span>
+          <p>{project.fullDesc}</p>
+        </section>
       </div>
 
-      <div className="project-card-content">
-        <div className="project-card-heading">
-          <div>
-            <span className="project-date">{project.date ?? `Project ${projectNumber}`}</span>
-            <h3>{project.name}</h3>
-          </div>
-          <span className="project-index" aria-label={`Project ${index + 1} of ${total}`}>
-            {projectNumber}
-          </span>
-        </div>
-        <p className="project-description">{project.fullDesc}</p>
+      <div className="project-story-tools">
+        <span className="project-story-label">Built with</span>
         <div className="project-technologies">
           {technologies.map((technology) => {
             const Icon = getTechnologyIcon(technology);
@@ -101,21 +93,36 @@ function WorkCard({ project, index, total }: { project: WorkItem; index: number;
             );
           })}
         </div>
-        <div className="project-card-actions">
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
-            <Github size={15} aria-hidden="true" />
-            Source
+      </div>
+
+      <figure className="project-story-preview">
+        {project.image ? (
+          <img src={project.image} alt={`${project.name} project preview`} loading="lazy" />
+        ) : (
+          <div className="project-preview-placeholder">
+            <span className="project-preview-mark" aria-hidden="true">
+              {project.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 3).toUpperCase()}
+            </span>
+            <span>Project visuals coming soon</span>
+          </div>
+        )}
+        <figcaption>{project.name} · {project.featured ? project.highlightTag ?? 'Featured project' : 'Project preview'}</figcaption>
+      </figure>
+
+      <footer className="project-story-actions">
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
+          <Github size={15} aria-hidden="true" />
+          View source
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
+            <ExternalLink size={14} aria-hidden="true" />
+            Open live demo
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
-              <ExternalLink size={14} aria-hidden="true" />
-              Live demo
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          )}
-        </div>
-      </div>
+        )}
+      </footer>
     </article>
   );
 }

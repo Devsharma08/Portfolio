@@ -28,7 +28,7 @@ export default function Stack() {
   return (
     <ScrollSection
       id="stack"
-      number="03"
+      number="02"
       label="Stack"
       title="Tools I reach for"
       description="Technologies I use to design, build, and ship dependable products."

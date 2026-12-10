@@ -67,7 +67,7 @@ export default function Activity() {
   return (
     <ScrollSection
       id="activity"
-      number="04"
+      number="03"
       label="Activity"
       title="Every day adds up"
       description="Daily contributions and problem-solving activity from my public profiles."

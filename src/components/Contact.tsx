@@ -29,7 +29,7 @@ export default function Contact() {
   return (
     <ScrollSection
       id="contact"
-      number="06"
+      number="05"
       label="Contact"
       title="Have something worth building?"
       description="Good ideas start with a conversation. Tell me what you’re working on."

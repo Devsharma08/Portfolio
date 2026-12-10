@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 
 // Sections
 import Hero from './components/Hero';
-import Experience from './components/Experience';
 import Work from './components/Work';
 import Stack from './components/Stack';
 import Activity from './components/Activity';
@@ -87,7 +86,6 @@ export default function App() {
 
       <main>
         <Hero />
-        <Experience />
         <Work />
         <Stack />
         <Activity />

@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <ScrollSection
       id="education"
-      number="05"
+      number="04"
       label="Education"
       title="Still learning"
       description="Building a strong foundation, one milestone at a time."

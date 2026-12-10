@@ -17,6 +17,7 @@ export interface ProjectStack {
 export interface Project {
   name: string;
   desc: string;
+  problem: string;
   fullDesc: string;
   color: string;
   status: 'live' | 'beta' | 'wip';
@@ -38,6 +39,7 @@ export interface UiChallenge {
 export interface UiSample {
   name: string;
   desc: string;
+  problem: string;
   fullDesc: string;
   color: string;
   status: 'live' | 'beta' | 'wip';
@@ -248,6 +250,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "VidSync AI",
       desc: "YouTube stream analytics and RAG Q&A engine that syncs transcripts with live chat and streams answers with deep links.",
+      problem: "Viewers need to make sense of long broadcasts and fast-moving live chat without losing context or searching manually.",
       fullDesc: "An AI stream-intelligence backend that ingests YouTube transcripts and live chat through a BullMQ pipeline, then generates transcript summaries with Ollama, comment sentiment with Grok, and timestamped RAG answers. Redis powers job progress, pub/sub, caching, and semantic vectors; updates stream to the client over SSE. Transcript retrieval uses authenticated InnerTube requests with proxy fallback.",
       color: "#e5c07b",
       status: "live",
@@ -266,6 +269,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "BraceRCE",
       desc: "Remote code execution IDE and competitive coding platform with isolated sandboxes and real-time 1v1 coding rooms.",
+      problem: "Coding learners need to run multiple languages and practice head-to-head without local setup or unsafe shared execution.",
       fullDesc: "Built an asynchronous code-execution backend on AWS EC2 with BullMQ and Redis, running JavaScript, Python, Java, C, and C++ in isolated Docker sandboxes. Hardened execution with dropped Linux capabilities, read-only filesystems, and resource limits; verified behavior with 214 automated test cases. Added WebSocket 1v1 coding rooms with live progress sync, matchmaking, Elo scoring, and battle replay.",
       color: "#61afef",
       status: "live",
@@ -284,6 +288,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "CampusFinder",
       desc: "AI-Powered College Discovery & Admission Predictor Platform with real-time community Q&A and comparisons.",
+      problem: "Applicants need a clearer way to discover colleges, compare options, estimate admission chances, and get answers from a community.",
       fullDesc: "CampusFinder is an AI-powered college discovery and admission predictor platform. It enables students to discover institutions with infinite scrolling, predict their admission chances using Google's Gemini 1.5 Flash API based on rank details, compare up to 3 institutions side-by-side on a floating tray, and discuss via a real-time Q&A community powered by Supabase Realtime Channels. Sourced dynamically via public HipoLabs Universities data with custom rank distribution schemas.",
       color: "#e5c07b",
       status: "live",
@@ -300,6 +305,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "GifLab",
       desc: "Browser-native GIF and video manipulation engine running locally via FFmpeg WASM.",
+      problem: "Simple GIF and video edits often require uploading files or waiting on server processing, even when the work could happen locally.",
       fullDesc: "GifLab is a client-side media editor that processes GIF and MP4 conversions directly in the browser using FFmpeg WebAssembly. By processing video filters, stickers, text overlays, and compression completely on the client side, it eliminates server processing delays. Employs Cloudinary CDN compressions, dynamic API fetches, and infinite scroll viewports.",
       color: "#c678dd",
       status: "live",
@@ -317,6 +323,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "Apple iPhone 15 Pro Showcase",
       desc: "A high-performance, visually stunning interactive showcase of the Apple iPhone 15 Pro landing page.",
+      problem: "A static product page cannot convey a device's details and finishes as naturally as an interactive, real-time product experience.",
       fullDesc: "An advanced frontend clone focusing on Three.js 3D model rendering, scroll-bound entrance timelines, and high-fidelity video carousel progression. Focuses on premium Apple-standard animations and pixel-perfect layouts.",
       color: "#56b6c2",
       status: "live",
@@ -355,6 +362,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "Brainwave AI Landing Page",
       desc: "A polished landing page replica for the Brainwave AI chat application, featuring premium dark aesthetics.",
+      problem: "AI products need to explain a complex set of capabilities in a way that feels clear, engaging, and cohesive rather than static or overwhelming.",
       fullDesc: "A landing page recreation built to study modern SaaS landing designs. Implements smooth parallax scrolling elements, custom SVG-bordered vectors, conic gradients, and scroll lock controls to deliver a premium user experience.",
       color: "#98c379",
       status: "live",
@@ -388,6 +396,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "OH Studio Showcase",
       desc: "A sleek, responsive, and highly interactive frontend replica of the OH Studio originally designed to showcase a modern design portfolio.",
+      problem: "A creative portfolio needs to present visual work with motion and rich media while keeping browsing smooth and responsive.",
       fullDesc: "OH Studio is a custom-designed frontend portfolio replica focusing heavily on high-end animations, interactive transitions, and modern aesthetics. Utilizes native Framer Motion timelines for fluid scrolling loops and hover-bound gestures. Includes high-resolution media handling with inline, muted, auto-playing background videos and responsive vector graphics.",
       color: "#c678dd",
       status: "live",
@@ -420,6 +429,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "Basic Agency Showcase",
       desc: "A pixel-perfect, highly detailed interactive frontend showcase of the Basic Agency landing page.",
+      problem: "Recreating a highly art-directed agency site means coordinating preloaders, video, scroll transitions, and theme changes without jarring motion.",
       fullDesc: "A detailed frontend recreation of the design language of Basic Agency, showcasing staggered entrance animations, scroll-triggered theme shifts, and custom video transitions. Integrates IntersectionObserver to toggle application styles dynamically based on the user's scroll position.",
       color: "#61afef",
       status: "live",
@@ -450,6 +460,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       name: "Backstage Talks Magazine",
       desc: "A pixel-perfect, fully responsive replica of the visually striking Backstage Talks magazine website.",
+      problem: "A digital magazine needs to make issue-by-issue browsing feel focused while keeping navigation and visual transitions in sync with scrolling.",
       fullDesc: "A detailed frontend clone showcasing synchronized scroll-spying, dynamically transitioning viewport backgrounds, and zero-dependency CSS snap-scrolling. Employs pointer-event overrides to allow smooth navigation interaction without layout conflicts.",
       color: "#e5c07b",
       status: "live",

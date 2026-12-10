@@ -11,7 +11,6 @@ interface NavbarProps {
 }
 
 const LINKS = [
-  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'stack', label: 'Stack' },
   { id: 'activity', label: 'Activity' },
