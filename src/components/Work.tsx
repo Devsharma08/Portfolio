@@ -1,18 +1,13 @@
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
-import { PORTFOLIO_DATA, type Project, type UiSample } from '../data';
+import { PORTFOLIO_DATA, type Project } from '../data';
 import { getTechnologyIcon, getTechnologyIconColor } from '../utils/technologyIcons';
 import ScrollSection from './ScrollSection';
 
-type WorkItem = Project | UiSample;
+const PROJECTS_TO_SHOW = new Set(['VidSync AI', 'BraceRCE', 'GifLab']);
 
 export default function Work() {
-  const { projects, uiSamples } = PORTFOLIO_DATA;
-  const items = [
-    ...projects.filter((project) => project.featured),
-    ...projects.filter((project) => !project.featured),
-    ...uiSamples,
-  ];
+  const items = PORTFOLIO_DATA.projects.filter((project) => PROJECTS_TO_SHOW.has(project.name));
 
   return (
     <ScrollSection
@@ -42,7 +37,7 @@ export default function Work() {
   );
 }
 
-function ProjectStory({ project, index, total }: { project: WorkItem; index: number; total: number }) {
+function ProjectStory({ project, index, total }: { project: Project; index: number; total: number }) {
   const technologies = Array.from(new Set(project.stack.flatMap((group) => group.items)));
   const projectNumber = String(index + 1).padStart(2, '0');
 
