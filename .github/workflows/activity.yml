@@ -1,0 +1,25 @@
+name: Refresh public activity snapshot
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-activity.mjs
+      - name: Commit snapshot when changed
+        run: |
+          git config user.name activity-bot
+          git config user.email activity-bot@users.noreply.github.com
+          git add public/activity.json
+          git diff --cached --quiet || (git commit -m "chore: refresh activity" && git push)
