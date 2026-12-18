@@ -95,9 +95,7 @@ export interface PortfolioData {
     username: string;
     title: string;
     status: string;
-    location: string;
     available: boolean;
-    timezone: string;
     responseTime: string;
     roles: string[];
     summary: string;
@@ -128,11 +126,10 @@ export const PIPELINE_PROJECT = 'n8n News Aggregator';
 export const HERO = {
   pitch: ['Full-stack engineer building secure backends and ', 'auditable AI', ', end to end.'],
   headline: ['Full-stack engineer. I build secure backends, ', 'auditable AI', ', and automation that runs itself.'],
-  summary: 'Final-year CSE student at BTKIT Dwarahat. React, Node, FastAPI and Docker, with research in evidence-governed AI screening.',
+  summary: 'Designing event-driven backends, sandboxed code execution and RAG-based AI systems. TypeScript, Node.js, FastAPI, Redis and Docker, with research into auditable, evidence-governed LLM pipelines.',
   now: [
     { label: 'Researching', value: 'EGCA, evidence-governed AI screening' },
     { label: 'Exploring', value: 'MCP and research workflows' },
-    { label: 'Studying', value: 'Final year, BTKIT Dwarahat' },
   ],
   forte: [
     { title: 'Sandboxed backends', project: 'BraceRCE', detail: 'Docker isolation and real-time rooms' },
@@ -148,9 +145,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     username: "Devsharma08",
     title: "Full-Stack Developer",
     status: "Open to internships & full-time roles · 2027",
-    location: "Almora, India",
     available: true,
-    timezone: "IST (UTC+5:30)",
     responseTime: "< 12 hours",
     roles: [
       "Full-Stack Developer",
@@ -163,7 +158,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   education: [
     {
       level: "B.Tech, Computer Science & Engineering",
-      school: "BTKIT Dwarahat, Almora, Uttarakhand",
+      school: "BTKIT Dwarahat",
       desc: "2023 – 2027",
       score: "7.7 / 10 CGPA"
     },

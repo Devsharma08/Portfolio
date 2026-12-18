@@ -1,26 +1,7 @@
-import { useEffect, useState } from 'react';
 import { PORTFOLIO_DATA } from '../data';
 
-function useLocalTime() {
-  const format = () =>
-    new Intl.DateTimeFormat('en-GB', {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'Asia/Kolkata',
-    }).format(new Date());
-  const [time, setTime] = useState(format);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setTime(format()), 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  return time;
-}
-
 export default function Footer() {
-  const { name, location } = PORTFOLIO_DATA.profile;
-  const time = useLocalTime();
+  const { name } = PORTFOLIO_DATA.profile;
   const shortcut = navigator.userAgent.includes('Mac') ? '⌘' : 'Ctrl';
 
   return (
@@ -34,7 +15,6 @@ export default function Footer() {
           <a href="https://linkedin.com/in/dev-sharma-708074321" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
         <p className="footer-meta">
-          <span>{location} · {time} IST</span>
           <span className="footer-key">Press <kbd>{shortcut} K</kbd> to explore</span>
         </p>
         <a className="footer-top-link" href="#home">Back to top ↑</a>

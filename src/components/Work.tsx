@@ -168,7 +168,7 @@ function ProjectCard({
   const projectClass = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   return (
-    <SpotlightCard className={`project-card project-card-${projectClass}`}>
+    <SpotlightCard tilt className={`project-card project-card-${projectClass}`}>
       <div className="project-card-meta" aria-label={`Project ${index + 1} of ${total}`}>
         <span>{String(index + 1).padStart(2, '0')} · {project.date ?? 'Selected work'}</span>
       </div>

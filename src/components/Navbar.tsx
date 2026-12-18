@@ -11,7 +11,6 @@ import {
   Hash,
   Linkedin,
   Mail,
-  Menu,
   Moon,
   Search,
   Sun,
@@ -283,7 +282,7 @@ export default function Navbar({ active, theme, onSection, onToggleTheme }: Navb
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
-            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            <span className={`burger${menuOpen ? ' open' : ''}`} aria-hidden="true"><i /><i /><i /></span>
           </button>
         </div>
       </div>
@@ -316,6 +315,7 @@ export default function Navbar({ active, theme, onSection, onToggleTheme }: Navb
               href={`#${link.id}`}
               onClick={() => selectSection(link.id)}
               className={`mobile-nav-link ${active === link.id ? 'active' : ''}`}
+              style={{ '--i': index } as React.CSSProperties}
               tabIndex={menuOpen ? 0 : -1}
             >
               <span className="mobile-nav-number">{String(index + 1).padStart(2, '0')}</span>

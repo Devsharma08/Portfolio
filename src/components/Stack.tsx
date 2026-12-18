@@ -1,5 +1,5 @@
-import { useState, type PointerEvent } from 'react';
-import { Code2, Database, LayoutDashboard, Server, Sparkles, Workflow, type LucideIcon } from 'lucide-react';
+import { useState, type CSSProperties, type PointerEvent } from 'react';
+import { ArrowUpRight, Code2, Database, LayoutDashboard, Server, Sparkles, Workflow, type LucideIcon } from 'lucide-react';
 import { PIPELINE_PROJECT, PORTFOLIO_DATA, PROJECTS_TO_DISPLAY, type SkillGroup } from '../data';
 import ScrollSection from './ScrollSection';
 import SpotlightCard from './SpotlightCard';
@@ -60,7 +60,25 @@ const mouseOnly = (handler: () => void) => (event: PointerEvent) => {
   if (event.pointerType === 'mouse') handler();
 };
 
+/** One colour per project, shared by the legend pills and the dots beside each skill. */
+const PROJECT_COLOR: Record<string, string> = {
+  BraceRCE: '#84cc16',
+  'VidSync AI': '#38bdf8',
+  EGCA: '#f59e0b',
+  GifLab: '#f472b6',
+  Eascode: '#2dd4bf',
+  MobileCoderz: '#a78bfa',
+  Portfolio: '#94a3b8',
+  'n8n News Aggregator': '#fb923c',
+};
+const colorOf = (name: string) => PROJECT_COLOR[name] ?? '#94a3b8';
+
 export default function Stack() {
+  const alsoList = [
+    ...PORTFOLIO_DATA.otherSkills.map((skill) => skill.name.replace(' Version Control', '').replace(' Testing', '')),
+    'REST',
+    'SSE',
+  ];
   const groups = PORTFOLIO_DATA.skills;
   const [hovered, setHovered] = useState<Focus | null>(null);
   const [pinned, setPinned] = useState<Focus | null>(null);
@@ -103,9 +121,9 @@ export default function Stack() {
       number="03"
       label="Stack"
       title={<>A toolkit, <em>proven</em> by what I built.</>}
-      description="Grouped by the kind of work each tool does. The number beside a skill is how many projects or roles used it."
+      description="Grouped by the kind of work each tool does. The coloured dots beside a skill show which projects or roles used it. Hover a dot, or a project above, to see the link."
     >
-      <div className="stack" data-focus={focus ? focus.kind : undefined}>
+      <div className="stack sk-wrap" data-focus={focus ? focus.kind : undefined}>
         <div className="stack-rail card">
           <div className="stack-rail-row">
             <span className="stack-rail-label">Projects</span>
@@ -119,6 +137,7 @@ export default function Stack() {
                     data-state={railState(focus, relatedProjects, name)}
                     {...bind({ kind: 'project', name })}
                   >
+                    <i className="rail-dot" style={{ '--pc': colorOf(name) } as CSSProperties} aria-hidden="true" />
                     {name}
                   </button>
                 </li>
@@ -138,6 +157,7 @@ export default function Stack() {
                       data-state={railState(focus, relatedProjects, name)}
                       {...bind({ kind: 'project', name })}
                     >
+                      <i className="rail-dot" style={{ '--pc': colorOf(name) } as CSSProperties} aria-hidden="true" />
                       {name}
                     </button>
                   </li>
@@ -154,12 +174,14 @@ export default function Stack() {
         </div>
 
         <div className="stack-grid">
-          {groups.map((group) => (
+          {groups.map((group, index) => (
             <StackCard
               key={group.label}
               group={group}
+              index={index}
               focused={focus !== null}
               relatedSkills={relatedSkills}
+              focusName={focus?.kind === 'project' ? focus.name : null}
               pinned={pinned}
               bind={bind}
             />
@@ -167,20 +189,16 @@ export default function Stack() {
         </div>
       </div>
 
-      <div className="stack-supporting">
-        <section className="stack-also card" aria-labelledby="stack-also-title">
+      <div className="tk-row">
+        <section className="tk-card" aria-labelledby="stack-also-title">
           <h3 id="stack-also-title">Also in the toolkit</h3>
-          <ul>
-            {PORTFOLIO_DATA.otherSkills.map((skill) => (
-              <li key={skill.name}>{skill.name.replace(' Version Control', '').replace(' Testing', '')}</li>
-            ))}
-            <li>REST</li>
-            <li>SSE</li>
+          <ul className="tk-chips">
+            {alsoList.map((name) => <li key={name}>{name}</li>)}
           </ul>
         </section>
-        <section className="stack-exploring card" aria-labelledby="stack-exploring-title">
-          <h3 id="stack-exploring-title">Currently exploring</h3>
-          <ul>
+        <section className="tk-card tk-explore" aria-labelledby="stack-exploring-title">
+          <h3 id="stack-exploring-title"><span className="tk-pulse" aria-hidden="true" />Currently exploring</h3>
+          <ul className="tk-chips">
             {PORTFOLIO_DATA.exploring.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
@@ -197,14 +215,18 @@ function railState(focus: Focus | null, related: Set<string>, name: string) {
 
 function StackCard({
   group,
+  index,
   focused,
   relatedSkills,
+  focusName,
   pinned,
   bind,
 }: {
   group: SkillGroup;
+  index: number;
   focused: boolean;
   relatedSkills: Set<string>;
+  focusName: string | null;
   pinned: Focus | null;
   bind: (target: Focus) => Record<string, unknown>;
 }) {
@@ -213,44 +235,54 @@ function StackCard({
   const cardHasMatch = group.skills.some((skill) => relatedSkills.has(skill.name));
 
   return (
-    <SpotlightCard className="stack-card card">
-      <div className="stack-card-inner" data-dim={focused && !cardHasMatch ? 'true' : undefined}>
-        <header className="stack-card-head">
-          <span className="stack-icon"><Icon size={18} aria-hidden /></span>
-          <h3>{group.label}</h3>
-          <p>{group.promise}</p>
+    <SpotlightCard className="sk-card card">
+      <div className="sk-inner" data-dim={focused && !cardHasMatch ? 'true' : undefined}>
+        <span className="sk-ghost" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <header className="sk-head">
+          <span className="sk-icon"><Icon size={20} aria-hidden /></span>
+          <div>
+            <h3>{group.label}</h3>
+            <p>{group.promise}</p>
+          </div>
         </header>
-        <ul className="stack-skills">
+        <ul className="sk-list">
           {group.skills.map((skill) => {
             const used = SKILL_EVIDENCE[skill.name] ?? [];
-            const tooltipId = `skill-${slugify(skill.name)}`;
             const state = !focused ? undefined : relatedSkills.has(skill.name) ? 'related' : 'dim';
             return (
-              <li key={skill.name} className="stack-skill-item">
+              <li key={skill.name} className="sk-row">
                 <button
                   type="button"
-                  className="stack-skill"
+                  className="sk-btn"
                   data-proof={used.length > 0 ? 'yes' : 'no'}
                   data-state={state}
                   aria-pressed={pinned?.kind === 'skill' && pinned.name === skill.name}
-                  aria-describedby={used.length > 0 ? tooltipId : undefined}
+                  aria-label={used.length > 0 ? `${skill.name}, used in ${used.join(', ')}` : skill.name}
                   {...bind({ kind: 'skill', name: skill.name })}
                 >
-                  <span className="stack-skill-name">{skill.name}</span>
-                  {used.length > 0 && (
-                    <b className="stack-skill-count" aria-label={`${used.length} ${used.length === 1 ? 'project' : 'projects'}`}>{used.length}</b>
-                  )}
+                  <span className="sk-name">{skill.name}</span>
+                  <span className="sk-tags" aria-hidden="true">
+                    {used.length > 0 ? (
+                      used.map((name) => (
+                        <i key={name} title={name} data-on={focusName === name ? 'true' : undefined} style={{ '--pc': colorOf(name) } as CSSProperties} />
+                      ))
+                    ) : (
+                      <em>learning</em>
+                    )}
+                  </span>
                 </button>
-                {used.length > 0 && <span className="stack-skill-used" role="tooltip" id={tooltipId}>Used in {used.join(', ')}</span>}
               </li>
             );
           })}
         </ul>
-        <footer className="stack-card-foot">
+        <footer className="sk-foot">
           {best ? (
-            <>Best proof: <a href={`#work/${slugify(best)}`}>{best}</a></>
+            <a href={`#work/${slugify(best)}`}>
+              <span>Best proof</span>{' '}
+              <b>{best} <ArrowUpRight size={13} aria-hidden="true" /></b>
+            </a>
           ) : (
-            <>Learning by building</>
+            <span className="sk-learning">Learning by building</span>
           )}
         </footer>
       </div>

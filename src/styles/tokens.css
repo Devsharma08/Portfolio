@@ -1,7 +1,6 @@
 :root {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
-  --font-serif: "Georgia", ui-serif, serif;
 }
 
 @font-face {

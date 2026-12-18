@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
@@ -11,14 +11,15 @@ const SECTIONS = [
 
 /** Fixed right-edge progress rail with a tick per section (desktop only). */
 export default function ScrollRail({ active, onSection }: { active: string; onSection: (id: string) => void }) {
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (fillRef.current) fillRef.current.style.transform = `scaleY(${progress})`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -36,7 +37,7 @@ export default function ScrollRail({ active, onSection }: { active: string; onSe
   return (
     <nav className="scroll-rail" aria-label="Page progress">
       <span className="scroll-rail-track" aria-hidden="true">
-        <span className="scroll-rail-fill" style={{ transform: `scaleY(${progress})` }} />
+        <span className="scroll-rail-fill" ref={fillRef} />
       </span>
       <ul>
         {SECTIONS.map((section) => (
