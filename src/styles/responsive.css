@@ -1,0 +1,108 @@
+@media (max-width: 1023px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: auto;
+    padding-block: 124px 44px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 10.5vw, 4rem);
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hero-email-chip {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .contact-socials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievement-certifications {
+    flex-direction: column;
+  }
+
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-block: 12px;
+  }
+
+  .case-study-header {
+    padding-inline: 18px;
+  }
+
+  .case-study-body {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-stat {
+    min-height: 150px;
+  }
+
+  .certification-list li {
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+    padding-block: 8px;
+  }
+
+  .certification-list li span {
+    grid-column: 1 / -1;
+  }
+
+  .frontend-studies li {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 10px;
+  }
+
+  .more-builds li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-highlight {
+    animation: none;
+    background-size: 100% 0.32em;
+  }
+
+  .activity-skeleton span {
+    animation: none;
+  }
+}
