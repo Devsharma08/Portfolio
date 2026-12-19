@@ -1,35 +1,8 @@
-# Dev Sharma — Software Engineering Portfolio
-
-Single-page software engineering portfolio: https://devsharma.dev
-
+Dev Sharma's single-page software engineering portfolio: https://devsharma.dev
 Built with React, TypeScript, Vite, Framer Motion, and plain CSS.
-
-## Tech stack
-
-- React 18, TypeScript
-- Vite
-- Framer Motion
-- Plain CSS (no CSS framework)
-
-## Scripts
-
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start the local development server |
-| `pnpm build` | Type-check the project and create a production build |
-| `pnpm preview` | Preview the production build locally |
-
-## Project structure
-
-```
-src/data.ts        # Portfolio content and project details
-src/components/    # React components
-src/styles/        # Plain CSS styles
-public/            # Static assets (project previews, resume, fonts)
-scripts/           # Activity digest fetch script
-```
-
-Portfolio content (projects, experience, education, skills, socials) lives in `src/data.ts`.
+Run `pnpm dev` to start the local development server.
+Run `pnpm build` to type-check the project and create a production build.
+Portfolio content and project details live in `src/data.ts`.
 
 ## Live digest from the n8n News Aggregator (optional)
 
@@ -47,7 +20,3 @@ Expected shape:
 ```
 
 Rules the component enforces: only `https://` links, titles rendered as plain text, at most six items. To publish it, add a final n8n step that writes this file to the portfolio repo with a fine-grained token limited to that repo (store the token in n8n credentials, never in the repo).
-
-## License
-
-Private repository — do not redistribute.
